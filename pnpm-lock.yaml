@@ -9,17 +9,17 @@ importers:
   .:
     dependencies:
       '@antelopejs/interface-core':
-        specifier: '>=0.5.1 <0.6.0'
-        version: 0.5.1
+        specifier: ~0.5.1
+        version: 0.5.4
       '@antelopejs/interface-payment':
-        specifier: '>=0.2.1 <0.3.0'
-        version: 0.2.1(@antelopejs/interface-core@0.5.1)
+        specifier: ~0.2.1
+        version: 0.2.1(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-stripe':
-        specifier: '>=0.0.7 <0.1.0'
-        version: 0.0.7(@antelopejs/interface-core@0.5.1)(@types/node@22.20.7)
+        specifier: ~0.0.7
+        version: 0.0.7(@antelopejs/interface-core@0.5.4)(@types/node@22.20.7)
       '@antelopejs/interface-subscriptions':
-        specifier: '>=0.1.2 <0.2.0'
-        version: 0.1.2(@antelopejs/interface-core@0.5.1)(@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.1))
+        specifier: ~0.1.2
+        version: 0.1.2(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.4))
       stripe:
         specifier: ^18.5.0
         version: 18.5.0(@types/node@22.20.7)
@@ -34,7 +34,7 @@ importers:
         specifier: ~1.1.1
         version: 1.1.3(@types/ioredis-mock@8.2.8(ioredis@5.11.1))
       '@antelopejs/tooling-configs':
-        specifier: ^0.10.18
+        specifier: ~0.10.18
         version: 0.10.19(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.34.0)(oxfmt@0.80.0)(oxlint@1.95.0(oxlint-tsgolint@7.0.2008))
       '@types/mocha':
         specifier: ^10.0.10
@@ -77,11 +77,11 @@ importers:
         version: 5.9.3
     optionalDependencies:
       '@antelopejs/interface-api':
-        specifier: '>=0.3.3 <0.4.0'
-        version: 0.3.3(@antelopejs/interface-core@0.5.1)
+        specifier: ~0.3.3
+        version: 0.3.3(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis':
-        specifier: '>=0.0.10 <0.1.0'
-        version: 0.0.10(@antelopejs/interface-core@0.5.1)
+        specifier: ~0.0.10
+        version: 0.0.10(@antelopejs/interface-core@0.5.4)
 
 packages:
 
@@ -99,9 +99,6 @@ packages:
     resolution: {integrity: sha512-jcsbhW5sO56ZFGBvHPy8/bmIw9BPS/lxBPF4Pyv3YwY9/VaFXGZVI3N+TjgJAHOwnjW8gRuASfqaTDYaFM/ldQ==}
     peerDependencies:
       '@antelopejs/interface-core': '>=0.5.1 <0.6.0'
-
-  '@antelopejs/interface-core@0.5.1':
-    resolution: {integrity: sha512-ON/7TYA1yyT8UznzKi6vnwyjRU3byNE0OcFXBmf8dE/dqp8hKjeWHVyA2EUPOngmEimCLw4idZqOS5DJqMJx3g==}
 
   '@antelopejs/interface-core@0.5.4':
     resolution: {integrity: sha512-5IzF8eGvXugI5KNHj2q+ux3J5AE09Sagul4Sl1k2FFRlfm7WSRE1uzmjL8CT2cqJvWExqW6SGX17InOddI/t/g==}
@@ -385,9 +382,6 @@ packages:
 
   '@ioredis/commands@1.11.0':
     resolution: {integrity: sha512-tuMmOu6dtyGFv/fzCjtapCJj/zgoHaFsqs3wKsroJSRXtlLmyL/t+B7uaQiavGk1F3WWFQcUqZwk92bpp9jKcA==}
-
-  '@ioredis/commands@1.5.1':
-    resolution: {integrity: sha512-JH8ZL/ywcJyR9MmJ5BNqZllXNZQqQbnVZOqpPQqE1vHiFgAw4NHbvE0FOduNU8IX9babitBT46571OnPTT0Zcw==}
 
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
@@ -1332,10 +1326,6 @@ packages:
     resolution: {integrity: sha512-rwHwUfXL40Chm1r08yrhU3qpUvdVlgkKNeyeGPOxnW8/SyVDvgRaed/Uz54AqWNaTCAThlj6QAs3TZcKI0xDEw==}
     engines: {node: '>=0.10.0'}
 
-  cluster-key-slot@1.1.2:
-    resolution: {integrity: sha512-RMr0FhtfXemyinomL4hrWcYJxmX6deFdCxpJzhDttxgO1+bcCnkk+9drydLVDmAMG7NE6aN/fl4F7ucU/90gAA==}
-    engines: {node: '>=0.10.0'}
-
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
@@ -1733,10 +1723,6 @@ packages:
       '@types/ioredis-mock': ^8
       ioredis: ^5
 
-  ioredis@5.10.1:
-    resolution: {integrity: sha512-HuEDBTI70aYdx1v6U97SbNx9F1+svQKBDo30o0b9fw055LMepzpOOd0Ccg9Q6tbqmBSJaMuY0fB7yw9/vjBYCA==}
-    engines: {node: '>=12.22.0'}
-
   ioredis@5.11.1:
     resolution: {integrity: sha512-ehuGcf94bQXhfagULNXrJdfnWO38v070jxSx/qE87Kjzmu2fU7ro5EFAb+OPituLqgfyuQaym5DlrNydW2sJ9A==}
     engines: {node: '>=12.22.0'}
@@ -1908,14 +1894,8 @@ packages:
   lodash.capitalize@4.2.1:
     resolution: {integrity: sha512-kZzYOKspf8XVX5AvmQF94gQW0lejFVgb80G85bU4ZWzoJ6C03PQg3coYAUpSTpQWelrZELd3XWgHzw4Ck5kaIw==}
 
-  lodash.defaults@4.2.0:
-    resolution: {integrity: sha512-qjxPLHd3r5DnsdGacqOMU6pb/avJzdh9tFX2ymgoZE27BmjXrNy/y4LoaiTeAb+O3gL8AfpJGtqfX/ae2leYYQ==}
-
   lodash.escaperegexp@4.1.2:
     resolution: {integrity: sha512-TM9YBvyC84ZxE3rgfefxUWiQKLilstD6k7PTGt6wfbtXF8ixIJLOL3VYyV/z+ZiPLsVxAsKAFVwWlWeb2Y8Yyw==}
-
-  lodash.isarguments@3.1.0:
-    resolution: {integrity: sha512-chi4NHZlZqZD18a0imDHnZPrDeBbTtVN7GXMwuGdRH9qotxAjYs3aVLKc7zNOG9eddR5Ksd8rvFEBc9SsggPpg==}
 
   lodash.isplainobject@4.0.6:
     resolution: {integrity: sha512-oSXzaWypCMHkPC3NvBEaPHf0KsA5mvPrOPgQWDsbg8n7orZ290M0BmC/jgRZ4vcJ6DTAhjrsSYgdsW/F+MFOBA==}
@@ -2624,55 +2604,51 @@ snapshots:
     optionalDependencies:
       mocha: 12.0.3
 
-  '@antelopejs/interface-api@0.3.3(@antelopejs/interface-core@0.5.1)':
+  '@antelopejs/interface-api@0.3.3(@antelopejs/interface-core@0.5.4)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
+      '@antelopejs/interface-core': 0.5.4
     optional: true
-
-  '@antelopejs/interface-core@0.5.1':
-    dependencies:
-      reflect-metadata: 0.2.2
 
   '@antelopejs/interface-core@0.5.4':
     dependencies:
       reflect-metadata: 0.2.2
 
-  '@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.1)':
+  '@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.4)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
+      '@antelopejs/interface-core': 0.5.4
 
-  '@antelopejs/interface-redis-scheduler@0.0.13(@antelopejs/interface-core@0.5.1)(@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.1))':
+  '@antelopejs/interface-redis-scheduler@0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.4))':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
-      '@antelopejs/interface-redis': 0.0.10(@antelopejs/interface-core@0.5.1)
+      '@antelopejs/interface-core': 0.5.4
+      '@antelopejs/interface-redis': 0.0.10(@antelopejs/interface-core@0.5.4)
       ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.1)':
+  '@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.4)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
-      ioredis: 5.10.1
+      '@antelopejs/interface-core': 0.5.4
+      ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@antelopejs/interface-stripe@0.0.7(@antelopejs/interface-core@0.5.1)(@types/node@22.20.7)':
+  '@antelopejs/interface-stripe@0.0.7(@antelopejs/interface-core@0.5.4)(@types/node@22.20.7)':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
+      '@antelopejs/interface-core': 0.5.4
       stripe: 18.5.0(@types/node@22.20.7)
     transitivePeerDependencies:
       - '@types/node'
 
-  '@antelopejs/interface-subscriptions@0.1.2(@antelopejs/interface-core@0.5.1)(@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.1))':
+  '@antelopejs/interface-subscriptions@0.1.2(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-payment@0.2.1(@antelopejs/interface-core@0.5.4))':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
-      '@antelopejs/interface-payment': 0.2.1(@antelopejs/interface-core@0.5.1)
+      '@antelopejs/interface-core': 0.5.4
+      '@antelopejs/interface-payment': 0.2.1(@antelopejs/interface-core@0.5.4)
 
   '@antelopejs/redis@1.1.3(@types/ioredis-mock@8.2.8(ioredis@5.11.1))':
     dependencies:
-      '@antelopejs/interface-core': 0.5.1
-      '@antelopejs/interface-redis': 0.0.10(@antelopejs/interface-core@0.5.1)
-      '@antelopejs/interface-redis-scheduler': 0.0.13(@antelopejs/interface-core@0.5.1)(@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.1))
+      '@antelopejs/interface-core': 0.5.4
+      '@antelopejs/interface-redis': 0.0.10(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-redis-scheduler': 0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.10(@antelopejs/interface-core@0.5.4))
       ioredis: 5.11.1
       ioredis-mock: 8.13.1(@types/ioredis-mock@8.2.8(ioredis@5.11.1))(ioredis@5.11.1)
     transitivePeerDependencies:
@@ -2930,8 +2906,6 @@ snapshots:
   '@ioredis/commands@1.10.0': {}
 
   '@ioredis/commands@1.11.0': {}
-
-  '@ioredis/commands@1.5.1': {}
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
@@ -3597,8 +3571,6 @@ snapshots:
 
   cluster-key-slot@1.1.1: {}
 
-  cluster-key-slot@1.1.2: {}
-
   color-convert@2.0.1:
     dependencies:
       color-name: 1.1.4
@@ -4022,20 +3994,6 @@ snapshots:
       ioredis: 5.11.1
       semver: 7.8.6
 
-  ioredis@5.10.1:
-    dependencies:
-      '@ioredis/commands': 1.5.1
-      cluster-key-slot: 1.1.2
-      debug: 4.4.3(supports-color@8.1.1)
-      denque: 2.1.0
-      lodash.defaults: 4.2.0
-      lodash.isarguments: 3.1.0
-      redis-errors: 1.2.0
-      redis-parser: 3.0.0
-      standard-as-callback: 2.1.0
-    transitivePeerDependencies:
-      - supports-color
-
   ioredis@5.11.1:
     dependencies:
       '@ioredis/commands': 1.10.0
@@ -4193,11 +4151,7 @@ snapshots:
 
   lodash.capitalize@4.2.1: {}
 
-  lodash.defaults@4.2.0: {}
-
   lodash.escaperegexp@4.1.2: {}
-
-  lodash.isarguments@3.1.0: {}
 
   lodash.isplainobject@4.0.6: {}
 
