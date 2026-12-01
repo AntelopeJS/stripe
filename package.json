@@ -63,7 +63,7 @@
     "@antelopejs/tooling-configs": "^0.10.18",
     "@types/mocha": "^10.0.10",
     "@types/node": "^22.20.7",
-    "@types/uuid": "10.0.0",
+    "@types/uuid": "11.0.0",
     "eslint-plugin-perfectionist": "^5.11.0",
     "knip": "^6.34.0",
     "lefthook": "^2.2.2",
