@@ -1,5 +1,37 @@
 # Changelog
 
+## v1.2.5
+
+[compare changes](https://github.com/AntelopeJS/stripe/compare/v1.2.4...v1.2.5)
+
+### 📦 Build
+
+- Require 24h package age and bump tooling-configs to 0.10.7 ([#84](https://github.com/AntelopeJS/stripe/pull/84))
+- **ci:** Bump tooling-configs to 0.10.12 and run sync ([#89](https://github.com/AntelopeJS/stripe/pull/89))
+- **deps:** Bump tooling-configs to 0.10.14 and run sync ([#92](https://github.com/AntelopeJS/stripe/pull/92))
+- **deps:** Bump tooling-configs to 0.10.15 and run sync ([#93](https://github.com/AntelopeJS/stripe/pull/93))
+- **deps:** Bump tooling-configs to 0.10.18 and run sync ([#97](https://github.com/AntelopeJS/stripe/pull/97))
+
+### 🏡 Chore
+
+- **deps:** Update dependency oxlint-tsgolint to v7.0.2008 ([#82](https://github.com/AntelopeJS/stripe/pull/82))
+- **deps:** Update dependency rimraf to v6.1.4 ([#83](https://github.com/AntelopeJS/stripe/pull/83))
+- **deps:** Update antelopejs tooling configs ([#85](https://github.com/AntelopeJS/stripe/pull/85))
+- **deps:** Update dependency @antelopejs/core to ~1.24.0 ([#86](https://github.com/AntelopeJS/stripe/pull/86))
+- **deps:** Update dependency @types/node to v22.20.5 ([#87](https://github.com/AntelopeJS/stripe/pull/87))
+- **deps:** Update dependency eslint-plugin-perfectionist to v5.14.0 ([#88](https://github.com/AntelopeJS/stripe/pull/88))
+- **deps:** Update dependency @antelopejs/core to v1.24.9 ([#90](https://github.com/AntelopeJS/stripe/pull/90))
+- **deps:** Update dependency @antelopejs/core to v1.24.12 ([#94](https://github.com/AntelopeJS/stripe/pull/94))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.16 ([#91](https://github.com/AntelopeJS/stripe/pull/91))
+- **deps:** Update dependency @types/node to ^22.20.7 ([#96](https://github.com/AntelopeJS/stripe/pull/96))
+- **deps:** Update dependency @antelopejs/core to ~1.25.0 ([#98](https://github.com/AntelopeJS/stripe/pull/98))
+- **deps:** Update dependency @types/uuid to v11 ([#99](https://github.com/AntelopeJS/stripe/pull/99))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.19 ([#95](https://github.com/AntelopeJS/stripe/pull/95))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.2.4
 
 [compare changes](https://github.com/AntelopeJS/stripe/compare/v1.2.3...v1.2.4)
