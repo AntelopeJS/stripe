@@ -122,7 +122,7 @@ export async function CreateSubscription(
       if (declined) {
         throw new SubscriptionPaymentError(
           declined,
-          error.decline_code ?? error.code,
+          error.decline_code || error.code,
         );
       }
     }

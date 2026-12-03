@@ -40,8 +40,8 @@ function requireApiKey(): string {
 function offlineConfig(): Stripe.StripeConfig {
   return {
     maxNetworkRetries: 0,
-    httpClient: Stripe.createFetchHttpClient(async (url: string) => {
-      const path = new URL(url).pathname;
+    httpClient: Stripe.createFetchHttpClient(async (input) => {
+      const path = new URL(new Request(input).url).pathname;
       if (path !== "/v1/invoice_payments") {
         throw new Error(`Unexpected Stripe request in offline tests: ${path}`);
       }

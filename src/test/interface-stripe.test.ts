@@ -14,10 +14,9 @@ describe("[stripe] the Stripe-native interface still works", () => {
   it("publishes a live client, as it did before", async () => {
     const client = await GetClient();
 
-    assert.ok(
-      client instanceof Stripe,
-      "GetClient must resolve a Stripe client",
-    );
+    const payments = await client.invoicePayments.list({ invoice: "in_test" });
+
+    assert.deepEqual(payments.data, []);
   });
 
   it("still carries intent changes over the shared event proxy", () => {

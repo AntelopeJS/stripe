@@ -1,7 +1,9 @@
 import Stripe from "stripe";
-import type {
-  Subscription,
-  SubscriptionStatus,
+import {
+  SUBSCRIPTION_INTERVALS,
+  type Subscription,
+  type SubscriptionInterval,
+  type SubscriptionStatus,
 } from "@antelopejs/interface-subscriptions";
 
 import { Expanded, IsStripeId } from "../fields";
@@ -27,6 +29,15 @@ function firstItem(subscription: Stripe.Subscription): Stripe.SubscriptionItem {
     throw new Error(`Subscription ${subscription.id} has no item`);
   }
   return item;
+}
+
+function toInterval(interval: string | undefined): SubscriptionInterval {
+  if (interval === undefined) return "month";
+  const known = SUBSCRIPTION_INTERVALS.find((entry) => entry === interval);
+  if (!known) {
+    throw new Error(`Unsupported Stripe billing interval ${interval}`);
+  }
+  return known;
 }
 
 function idOf(field: string | { id: string } | null): string | undefined {
@@ -78,7 +89,7 @@ export function ToSubscription(
       value: item.price.unit_amount ?? 0,
       currency: item.price.currency.toUpperCase(),
     },
-    interval: item.price.recurring?.interval ?? "month",
+    interval: toInterval(item.price.recurring?.interval),
     intervalCount: item.price.recurring?.interval_count ?? 1,
     status,
     currentPeriodStart: ToEpochMillis(item.current_period_start),
