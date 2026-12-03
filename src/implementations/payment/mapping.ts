@@ -128,7 +128,7 @@ function ToFailure(
   return {
     code,
     message: error.message ?? "The payment was declined",
-    providerCode: error.decline_code ?? error.code,
+    providerCode: error.decline_code || error.code,
   };
 }
 

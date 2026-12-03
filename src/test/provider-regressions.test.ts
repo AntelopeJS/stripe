@@ -95,47 +95,45 @@ class ProviderFixture {
   readonly saved = new Map<string, ReturnType<typeof subscription>>();
   readonly client = new Stripe("sk_test_fixture", {
     maxNetworkRetries: 0,
-    httpClient: Stripe.createFetchHttpClient(
-      async (url: string, init?: RequestInit) => {
-        const path = new URL(url).pathname;
-        const routes = {
-          "/v1/checkout/sessions": () => {
-            assert.ok(isText(init?.body));
-            const params = new URLSearchParams(init.body);
-            if (params.get("managed_payments[enabled]") !== "false") {
-              return response(
-                {
-                  error: {
-                    type: "invalid_request_error",
-                    message: "Managed Payments requires a product tax code",
-                  },
+    httpClient: Stripe.createFetchHttpClient(async (input, init) => {
+      const path = new URL(new Request(input).url).pathname;
+      const routes = {
+        "/v1/checkout/sessions": () => {
+          assert.ok(isText(init?.body));
+          const params = new URLSearchParams(init.body);
+          if (params.get("managed_payments[enabled]") !== "false") {
+            return response(
+              {
+                error: {
+                  type: "invalid_request_error",
+                  message: "Managed Payments requires a product tax code",
                 },
-                400,
-              );
-            }
-            return response({
-              id: "cs_test",
-              url: "https://checkout.stripe.com/test",
-              status: "open",
-              payment_intent: null,
-            });
-          },
-          "/v1/subscriptions": () => this.create(init),
-          "/v1/products": () => response({ id: "prod_test" }),
-          "/v1/charges/ch_test": () => this.charge(),
-          "/v1/payment_intents/pi_test": () =>
-            response({
-              ...intent(),
-              status: "canceled",
-              latest_charge: null,
-            }),
-          "/v1/invoice_payments": () => response({ data: [] }),
-        } satisfies Record<string, () => Response>;
-        const route = Lookup(routes, path);
-        assert.ok(route, `Unexpected provider request: ${path}`);
-        return route();
-      },
-    ),
+              },
+              400,
+            );
+          }
+          return response({
+            id: "cs_test",
+            url: "https://checkout.stripe.com/test",
+            status: "open",
+            payment_intent: null,
+          });
+        },
+        "/v1/subscriptions": () => this.create(init),
+        "/v1/products": () => response({ id: "prod_test" }),
+        "/v1/charges/ch_test": () => this.charge(),
+        "/v1/payment_intents/pi_test": () =>
+          response({
+            ...intent(),
+            status: "canceled",
+            latest_charge: null,
+          }),
+        "/v1/invoice_payments": () => response({ data: [] }),
+      } satisfies Record<string, () => Response>;
+      const route = Lookup(routes, path);
+      assert.ok(route, `Unexpected provider request: ${path}`);
+      return route();
+    }),
   });
 
   private charge(): Response {
