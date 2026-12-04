@@ -61,7 +61,7 @@ function intent() {
   };
 }
 
-function subscription(params: URLSearchParams) {
+function subscription(params: URLSearchParams, interval = "month") {
   return {
     id: "sub_test",
     customer: "cus_test",
@@ -80,7 +80,7 @@ function subscription(params: URLSearchParams) {
           price: {
             unit_amount: AMOUNT,
             currency: "eur",
-            recurring: { interval: "month", interval_count: 1 },
+            recurring: { interval, interval_count: 1 },
           },
         },
       ],
@@ -91,6 +91,7 @@ function subscription(params: URLSearchParams) {
 class ProviderFixture {
   chargeUnavailable = false;
   shouldDecline = false;
+  interval = "month";
   declineCode: string | undefined = "insufficient_funds";
   readonly saved = new Map<string, ReturnType<typeof subscription>>();
   readonly client = new Stripe("sk_test_fixture", {
@@ -169,7 +170,7 @@ class ProviderFixture {
       );
     }
     if (this.shouldDecline) return this.declined();
-    const created = subscription(params);
+    const created = subscription(params, this.interval);
     this.saved.set(key, created);
     return response(created);
   }
@@ -338,6 +339,20 @@ describe("[stripe] cancelling a subscription with an unknown timing", () => {
     await assert.rejects(
       untyped.cancel("sub_any", "idempotency-key", "constructor", PROVIDER),
       InvalidSubscriptionRequestError,
+    );
+  });
+});
+
+describe("[stripe] mapping a subscription with an unsupported billing interval", () => {
+  afterEach(() => mock.restoreAll());
+
+  it("rejects instead of defaulting to a supported interval", async () => {
+    const fixture = new ProviderFixture();
+    fixture.interval = "decade";
+    RegisterAccount(PROVIDER, fixture.client, SECRET);
+    await assert.rejects(
+      CreateSubscription(REQUEST, "interval-key", PROVIDER),
+      /Unsupported Stripe billing interval decade/,
     );
   });
 });
