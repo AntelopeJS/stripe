@@ -81,7 +81,7 @@ importers:
         version: 0.3.5(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis':
         specifier: ~0.0.10
-        version: 0.0.11(@antelopejs/interface-core@0.5.4)
+        version: 0.0.12(@antelopejs/interface-core@0.5.4)
 
 packages:
 
@@ -114,10 +114,10 @@ packages:
       '@antelopejs/interface-core': '>=0.5.1 <0.6.0'
       '@antelopejs/interface-redis': '>=0.0.10 <0.1.0'
 
-  '@antelopejs/interface-redis@0.0.11':
-    resolution: {integrity: sha512-akKbIWtihN2dxgibvtt/0PXjIbFZw1SKni45sMJtqkOd+uHw7Q2sOnucdgMM7PZw3gIiZVeMswbR/IHKJ5VODg==}
+  '@antelopejs/interface-redis@0.0.12':
+    resolution: {integrity: sha512-Dw+BA7MPzK/jzQyh3OVzruARTkMs20/yaRjotaGnHpR/WfWWxuJb4+1EYuloeO5m/tFlF63t/jC4bZrkUzDfww==}
     peerDependencies:
-      '@antelopejs/interface-core': '>=0.5.1 <0.6.0'
+      '@antelopejs/interface-core': ~0.5.1
 
   '@antelopejs/interface-stripe@0.1.0':
     resolution: {integrity: sha512-qIvtVdWj1+XyUFTnVFmfl9v7cOQt6Y+KmyOeOzurXNEFZxBcwvChjis0SwJW91nPznqQvn3CpNlso9fxd9f/kg==}
@@ -2526,15 +2526,15 @@ snapshots:
     dependencies:
       '@antelopejs/interface-core': 0.5.4
 
-  '@antelopejs/interface-redis-scheduler@0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.11(@antelopejs/interface-core@0.5.4))':
+  '@antelopejs/interface-redis-scheduler@0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      '@antelopejs/interface-redis': 0.0.11(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-redis': 0.0.12(@antelopejs/interface-core@0.5.4)
       ioredis: 5.11.1
     transitivePeerDependencies:
       - supports-color
 
-  '@antelopejs/interface-redis@0.0.11(@antelopejs/interface-core@0.5.4)':
+  '@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
       ioredis: 5.11.1
@@ -2556,8 +2556,8 @@ snapshots:
   '@antelopejs/redis@1.1.3(@types/ioredis-mock@8.2.8(ioredis@5.11.1))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      '@antelopejs/interface-redis': 0.0.11(@antelopejs/interface-core@0.5.4)
-      '@antelopejs/interface-redis-scheduler': 0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.11(@antelopejs/interface-core@0.5.4))
+      '@antelopejs/interface-redis': 0.0.12(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-redis-scheduler': 0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4))
       ioredis: 5.11.1
       ioredis-mock: 8.13.1(@types/ioredis-mock@8.2.8(ioredis@5.11.1))(ioredis@5.11.1)
     transitivePeerDependencies:
