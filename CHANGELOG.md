@@ -1,5 +1,36 @@
 # Changelog
 
+## v1.3.0
+
+[compare changes](https://github.com/AntelopeJS/stripe/compare/v1.2.5...v1.3.0)
+
+### 🚀 Enhancements
+
+- **deps:** Upgrade stripe to ^23.2.0 ([#101](https://github.com/AntelopeJS/stripe/pull/101))
+- **deps:** Document stripe 23 breaking changes and require Node >=20 ([#102](https://github.com/AntelopeJS/stripe/pull/102))
+
+### 🩹 Fixes
+
+- **deps:** Update antelopejs packages ([#100](https://github.com/AntelopeJS/stripe/pull/100))
+
+### 📖 Documentation
+
+- Correct GetClient instanceof note and document billing interval error ([#103](https://github.com/AntelopeJS/stripe/pull/103))
+- Correct GetClient instanceof note for the CommonJS client ([#104](https://github.com/AntelopeJS/stripe/pull/104))
+
+### 🏡 Chore
+
+- **deps:** Update antelopejs tooling configs ([#105](https://github.com/AntelopeJS/stripe/pull/105))
+- **deps:** Update dependency @antelopejs/interface-redis to v0.0.12 ([#106](https://github.com/AntelopeJS/stripe/pull/106))
+
+#### ⚠️ Breaking Changes
+
+- **deps:** Document stripe 23 breaking changes and require Node >=20 ([#102](https://github.com/AntelopeJS/stripe/pull/102))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.2.5
 
 [compare changes](https://github.com/AntelopeJS/stripe/compare/v1.2.4...v1.2.5)
