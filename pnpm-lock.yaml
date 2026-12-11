@@ -31,8 +31,8 @@ importers:
         specifier: ~1.25.0
         version: 1.25.5(mocha@12.0.3)
       '@antelopejs/redis':
-        specifier: ~1.1.1
-        version: 1.1.3(@types/ioredis-mock@8.2.8(ioredis@5.11.1))
+        specifier: ~1.2.0
+        version: 1.2.0(@types/ioredis-mock@8.2.8(ioredis@6.1.1))
       '@antelopejs/tooling-configs':
         specifier: ~0.11.0
         version: 0.11.1(eslint-plugin-perfectionist@5.14.0(eslint@10.10.0(jiti@2.7.0))(typescript@5.9.3))(knip@6.34.0)(oxfmt@0.81.0)(oxlint@1.96.0(oxlint-tsgolint@7.0.2008))
@@ -80,8 +80,8 @@ importers:
         specifier: ~0.3.3
         version: 0.3.6(@antelopejs/interface-core@0.5.4)
       '@antelopejs/interface-redis':
-        specifier: ~0.0.10
-        version: 0.0.12(@antelopejs/interface-core@0.5.4)
+        specifier: ~0.1.0
+        version: 0.1.0(@antelopejs/interface-core@0.5.4)
 
 packages:
 
@@ -108,14 +108,14 @@ packages:
     peerDependencies:
       '@antelopejs/interface-core': '>=0.5.1 <0.6.0'
 
-  '@antelopejs/interface-redis-scheduler@0.0.13':
-    resolution: {integrity: sha512-hFUsEr/DxglxwUQPVfOpIKVx21uzlc3unYDTw8t3SJCy9O4m1NUEMN9L3Wd2PcCAINJlzAUlU/9wKsX648ziwQ==}
+  '@antelopejs/interface-redis-scheduler@0.1.0':
+    resolution: {integrity: sha512-+5o23VYUdSawEGzVFCmPdaxHAM/suKFktATzAjGQCi1S2Iy+oxGCr8TtIaQcNDjETJWSVQ3WeVeYYorkGqVZ/A==}
     peerDependencies:
-      '@antelopejs/interface-core': '>=0.5.1 <0.6.0'
-      '@antelopejs/interface-redis': '>=0.0.10 <0.1.0'
+      '@antelopejs/interface-core': ~0.5.1
+      '@antelopejs/interface-redis': ~0.1.0
 
-  '@antelopejs/interface-redis@0.0.12':
-    resolution: {integrity: sha512-Dw+BA7MPzK/jzQyh3OVzruARTkMs20/yaRjotaGnHpR/WfWWxuJb4+1EYuloeO5m/tFlF63t/jC4bZrkUzDfww==}
+  '@antelopejs/interface-redis@0.1.0':
+    resolution: {integrity: sha512-FOVf+XNSe3Xr+KlE6AnQJxckNM2JiGQSurp2/fNKNKCsMEXCCyjENzcyP2dhJItMF40k5ktCjzs/g1yyTThdAg==}
     peerDependencies:
       '@antelopejs/interface-core': ~0.5.1
 
@@ -130,8 +130,8 @@ packages:
       '@antelopejs/interface-core': ~0.5.0
       '@antelopejs/interface-payment': ~0.2.0
 
-  '@antelopejs/redis@1.1.3':
-    resolution: {integrity: sha512-bhlLRyeAQiyQECw/5Y44GHLHOCPydmocKyjG2ov9CqQvvFasAvi8m1KSGKP2uRI/ZOMn22ggXWPE1IgMcNWnsg==}
+  '@antelopejs/redis@1.2.0':
+    resolution: {integrity: sha512-soDRmK55bH9XTKeYA8GmjsOYgNOAX89rszGQe6s8wfef/3ikg2xW97UTD5ByIeEQzca5EkB0g6rTYGvyno/tjA==}
 
   '@antelopejs/tooling-configs@0.11.1':
     resolution: {integrity: sha512-pzq7+qKyVcS0O4lCwhYXVZ85nnun9nS7+ETn9AsdmX1qVmf7qzOpmCG9VY+EWZRfG1ZW2tb5pXSz9LE17Zcpwg==}
@@ -377,11 +377,8 @@ packages:
   '@ioredis/as-callback@3.0.0':
     resolution: {integrity: sha512-Kqv1rZ3WbgOrS+hgzJ5xG5WQuhvzzSTRYvNeyPMLOAM78MHSnuKI20JeJGbpuAt//LCuP0vsexZcorqW7kWhJg==}
 
-  '@ioredis/commands@1.10.0':
-    resolution: {integrity: sha512-UmeW7z4LfctwoQ5wkhVzgq8tXkreED2xZGpX+Bg+zA+WJFZCT6c062AfCK/Dfk81xZnnwdhJCUMkitihRaoC2Q==}
-
-  '@ioredis/commands@1.11.0':
-    resolution: {integrity: sha512-tuMmOu6dtyGFv/fzCjtapCJj/zgoHaFsqs3wKsroJSRXtlLmyL/t+B7uaQiavGk1F3WWFQcUqZwk92bpp9jKcA==}
+  '@ioredis/commands@2.4.0':
+    resolution: {integrity: sha512-fyu7ZM5RvtsYZ3pz4DFlPqSGB3aoVD9ir0vL6/TLtRo8EMuC7f0Z+qGBskDkUL/gJs5fzelxityZAfNNUCrVrQ==}
 
   '@isaacs/fs-minipass@4.0.1':
     resolution: {integrity: sha512-wgm9Ehl2jpeqP3zw/7mo3kRHFp5MEDhqAdwy1fTGkHAwnkGOVsgpvQhL8B5n1qlb01jV3n/bI0ZfZp5lWA1k4w==}
@@ -1318,10 +1315,6 @@ packages:
     resolution: {integrity: sha512-BSeNnyus75C4//NQ9gQt1/csTXyo/8Sb+afLAkzAptFuMsod9HFokGNudZpi/oQV73hnVK+sR+5PVRMd+Dr7YQ==}
     engines: {node: '>=12'}
 
-  cluster-key-slot@1.1.1:
-    resolution: {integrity: sha512-rwHwUfXL40Chm1r08yrhU3qpUvdVlgkKNeyeGPOxnW8/SyVDvgRaed/Uz54AqWNaTCAThlj6QAs3TZcKI0xDEw==}
-    engines: {node: '>=0.10.0'}
-
   color-convert@2.0.1:
     resolution: {integrity: sha512-RRECPsj7iu/xb5oKYcsFHSppFNnsj/52OVTRKb4zP5onXwVF3zVmmToNcOfGC+CRDpfK/U584fMg38ZHCaElKQ==}
     engines: {node: '>=7.0.0'}
@@ -1678,16 +1671,16 @@ packages:
       '@types/node':
         optional: true
 
-  ioredis-mock@8.13.1:
-    resolution: {integrity: sha512-Wsi50AU+cMiI32nAgfwpUaJVBtb4iQdVsOHl9M6R3tePCO/8vGsToCVIG82XWAxN4Se55TZoOzVseu+QngFLyw==}
-    engines: {node: '>=12.22'}
+  ioredis-mock@9.0.0:
+    resolution: {integrity: sha512-EAc931gb4vwhj5wCpduCHLkswPRfFIWsEUEgeTyAdQ3ER7rfcR3Tq3KlrSzz4iafDPTgv3KU9F/jJyqjzza0fg==}
+    engines: {node: '>=20'}
     peerDependencies:
       '@types/ioredis-mock': ^8
-      ioredis: ^5
+      ioredis: ^5 || ^6
 
-  ioredis@5.11.1:
-    resolution: {integrity: sha512-ehuGcf94bQXhfagULNXrJdfnWO38v070jxSx/qE87Kjzmu2fU7ro5EFAb+OPituLqgfyuQaym5DlrNydW2sJ9A==}
-    engines: {node: '>=12.22.0'}
+  ioredis@6.1.1:
+    resolution: {integrity: sha512-aLLXoW/hhTysX3B2DFhVRZSaJ2J58xWDh7Z96Eyvph8sYQI7TBTzQ2emR7dqdHO+2+JpfVJut5zaXHYFJQRhVQ==}
+    engines: {node: '>=20.0.0'}
 
   ip-address@10.1.0:
     resolution: {integrity: sha512-XXADHxXmvT9+CRxhXg56LJovE+bmWnEWB78LB83VZTprKTmaC5QfruXocxzTZ2Kl0DNwKuBdlIhjL8LeY8Sf8Q==}
@@ -2200,10 +2193,6 @@ packages:
     resolution: {integrity: sha512-1qny3OExCf0UvUV/5wpYKf2YwPcOqXzkwKKSmKHiE6ZMQs5heeE/c8eXK+PNllPvmjgAbfnsbpkGZWy8cBpn9w==}
     engines: {node: '>=4'}
 
-  redis-parser@3.0.0:
-    resolution: {integrity: sha512-DJnGAeenTdpMEH6uAJRK/uiyEIH9WVsUmoLwzudwGJUwZPp80PDBWPHXSAGNPwNvIXAbe7MSUB1zQFugFml66A==}
-    engines: {node: '>=4'}
-
   reflect-metadata@0.2.2:
     resolution: {integrity: sha512-urBwgfrvVP/eAyXx4hluJivBKzuEbSQs9rKWCrCkbSxNv8mxPcUZKeuoF3Uy4mJl3Lwprp6yy5/39VWigZ4K6Q==}
 
@@ -2571,18 +2560,15 @@ snapshots:
     dependencies:
       '@antelopejs/interface-core': 0.5.4
 
-  '@antelopejs/interface-redis-scheduler@0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4))':
+  '@antelopejs/interface-redis-scheduler@0.1.0(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      '@antelopejs/interface-redis': 0.0.12(@antelopejs/interface-core@0.5.4)
-      ioredis: 5.11.1
-    transitivePeerDependencies:
-      - supports-color
+      '@antelopejs/interface-redis': 0.1.0(@antelopejs/interface-core@0.5.4)
 
-  '@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4)':
+  '@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4)':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      ioredis: 5.11.1
+      ioredis: 6.1.1
     transitivePeerDependencies:
       - supports-color
 
@@ -2598,13 +2584,13 @@ snapshots:
       '@antelopejs/interface-core': 0.5.4
       '@antelopejs/interface-payment': 0.2.4(@antelopejs/interface-core@0.5.4)
 
-  '@antelopejs/redis@1.1.3(@types/ioredis-mock@8.2.8(ioredis@5.11.1))':
+  '@antelopejs/redis@1.2.0(@types/ioredis-mock@8.2.8(ioredis@6.1.1))':
     dependencies:
       '@antelopejs/interface-core': 0.5.4
-      '@antelopejs/interface-redis': 0.0.12(@antelopejs/interface-core@0.5.4)
-      '@antelopejs/interface-redis-scheduler': 0.0.13(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.0.12(@antelopejs/interface-core@0.5.4))
-      ioredis: 5.11.1
-      ioredis-mock: 8.13.1(@types/ioredis-mock@8.2.8(ioredis@5.11.1))(ioredis@5.11.1)
+      '@antelopejs/interface-redis': 0.1.0(@antelopejs/interface-core@0.5.4)
+      '@antelopejs/interface-redis-scheduler': 0.1.0(@antelopejs/interface-core@0.5.4)(@antelopejs/interface-redis@0.1.0(@antelopejs/interface-core@0.5.4))
+      ioredis: 6.1.1
+      ioredis-mock: 9.0.0(@types/ioredis-mock@8.2.8(ioredis@6.1.1))(ioredis@6.1.1)
     transitivePeerDependencies:
       - '@types/ioredis-mock'
       - supports-color
@@ -2857,9 +2843,7 @@ snapshots:
 
   '@ioredis/as-callback@3.0.0': {}
 
-  '@ioredis/commands@1.10.0': {}
-
-  '@ioredis/commands@1.11.0': {}
+  '@ioredis/commands@2.4.0': {}
 
   '@isaacs/fs-minipass@4.0.1':
     dependencies:
@@ -3216,9 +3200,9 @@ snapshots:
 
   '@types/estree@1.0.11': {}
 
-  '@types/ioredis-mock@8.2.8(ioredis@5.11.1)':
+  '@types/ioredis-mock@8.2.8(ioredis@6.1.1)':
     dependencies:
-      ioredis: 5.11.1
+      ioredis: 6.1.1
 
   '@types/json-schema@7.0.15': {}
 
@@ -3518,8 +3502,6 @@ snapshots:
       string-width: 4.2.3
       strip-ansi: 6.0.1
       wrap-ansi: 7.0.0
-
-  cluster-key-slot@1.1.1: {}
 
   color-convert@2.0.1:
     dependencies:
@@ -3894,24 +3876,22 @@ snapshots:
     optionalDependencies:
       '@types/node': 22.20.7
 
-  ioredis-mock@8.13.1(@types/ioredis-mock@8.2.8(ioredis@5.11.1))(ioredis@5.11.1):
+  ioredis-mock@9.0.0(@types/ioredis-mock@8.2.8(ioredis@6.1.1))(ioredis@6.1.1):
     dependencies:
       '@ioredis/as-callback': 3.0.0
-      '@ioredis/commands': 1.11.0
-      '@types/ioredis-mock': 8.2.8(ioredis@5.11.1)
+      '@ioredis/commands': 2.4.0
+      '@types/ioredis-mock': 8.2.8(ioredis@6.1.1)
       fengari: 0.1.5
       fengari-interop: 0.1.4(fengari@0.1.5)
-      ioredis: 5.11.1
+      ioredis: 6.1.1
       semver: 7.8.6
 
-  ioredis@5.11.1:
+  ioredis@6.1.1:
     dependencies:
-      '@ioredis/commands': 1.10.0
-      cluster-key-slot: 1.1.1
+      '@ioredis/commands': 2.4.0
       debug: 4.4.3(supports-color@8.1.1)
       denque: 2.1.0
       redis-errors: 1.2.0
-      redis-parser: 3.0.0
       standard-as-callback: 2.1.0
     transitivePeerDependencies:
       - supports-color
@@ -4478,10 +4458,6 @@ snapshots:
   readline-sync@1.4.10: {}
 
   redis-errors@1.2.0: {}
-
-  redis-parser@3.0.0:
-    dependencies:
-      redis-errors: 1.2.0
 
   reflect-metadata@0.2.2: {}
 
