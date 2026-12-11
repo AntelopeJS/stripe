@@ -1,5 +1,21 @@
 # Changelog
 
+## v1.4.0
+
+[compare changes](https://github.com/AntelopeJS/stripe/compare/v1.3.0...v1.4.0)
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.10.23 ([#108](https://github.com/AntelopeJS/stripe/pull/108))
+- **deps:** Update antelopejs packages ([#107](https://github.com/AntelopeJS/stripe/pull/107))
+- **deps:** Update dependency @antelopejs/core to v1.25.5 ([#109](https://github.com/AntelopeJS/stripe/pull/109))
+- **deps:** Update dependency @antelopejs/tooling-configs to ~0.11.0 ([#110](https://github.com/AntelopeJS/stripe/pull/110))
+- **deps:** Raise interface-redis range to ~0.1.0 ([#111](https://github.com/AntelopeJS/stripe/pull/111))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.3.0
 
 [compare changes](https://github.com/AntelopeJS/stripe/compare/v1.2.5...v1.3.0)
