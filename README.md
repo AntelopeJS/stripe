@@ -75,8 +75,8 @@ Store the session ID and redirect the payer to `redirectUrl`. A browser return d
 
 | Package                               | Supported | Tested with |
 | ------------------------------------- | --------- | ----------- |
-| `@antelopejs/interface-api`           | `~0.3.3`  | `0.3.6`     |
-| `@antelopejs/interface-core`          | `~0.5.1`  | `0.5.4`     |
+| `@antelopejs/interface-api`           | `~0.4.0`  | `0.4.0`     |
+| `@antelopejs/interface-core`          | `~0.5.1`  | `0.5.5`     |
 | `@antelopejs/interface-payment`       | `~0.2.1`  | `0.2.4`     |
 | `@antelopejs/interface-redis`         | `~0.1.0`  | `0.1.0`     |
 | `@antelopejs/interface-stripe`        | `~0.1.0`  | `0.1.0`     |
