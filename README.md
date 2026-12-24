@@ -129,5 +129,5 @@ This package belongs to [AntelopeJS](https://github.com/AntelopeJS/antelopejs), 
 
 <!-- antelopejs-docs-node:start -->
 
-This package requires Node.js `>=20`.
+This package requires Node.js `>=24`.
 <!-- antelopejs-docs-node:end -->
