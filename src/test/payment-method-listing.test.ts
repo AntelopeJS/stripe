@@ -1,10 +1,11 @@
-import Stripe from "stripe";
 import assert from "node:assert/strict";
 import {
   CreateCustomer,
   DeleteCustomer,
   ListPaymentMethods,
 } from "@antelopejs/interface-payment";
+
+import { TestClient } from "./target";
 
 const SUITE_TIMEOUT = 120_000;
 /** Stripe's default page size is 10, so this must exceed it to mean anything. */
@@ -24,12 +25,8 @@ describe("[stripe] listing saved payment methods", function () {
     if (customer) await DeleteCustomer(customer, key()).catch(() => undefined);
   });
 
-  before(function () {
-    if (!process.env.STRIPE_KEY) this.skip();
-  });
-
   it("returns every saved method, not just the provider's first page", async () => {
-    const client = new Stripe(process.env.STRIPE_KEY ?? "");
+    const client = TestClient();
 
     const created = await CreateCustomer(
       { email: `${key()}@merchant.invalid` },

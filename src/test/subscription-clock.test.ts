@@ -16,6 +16,7 @@ import {
   UpdateSubscriptionPaymentMethod,
 } from "@antelopejs/interface-subscriptions";
 
+import { TestClient } from "./target";
 import { IsSubscriptionPaymentError } from "../error-guards";
 import { IsStripeId } from "../implementations/fields";
 
@@ -32,7 +33,7 @@ const FAILING_CARD = "pm_card_chargeCustomerFail";
 const AMOUNT = { value: 1900, currency: "EUR" };
 const REFUSED_STATUSES: readonly string[] = ["failed", "canceled"];
 
-const client = new Stripe(process.env.STRIPE_KEY ?? "");
+const client = TestClient();
 const signer = new Stripe("sk_test_unused_for_signing_only");
 const clocks: string[] = [];
 
@@ -69,10 +70,12 @@ async function clockPayer(card = SUCCEEDING_CARD): Promise<ClockPayer> {
 async function advance(clock: string, to: number): Promise<void> {
   await client.testHelpers.testClocks.advance(clock, { frozen_time: to });
   const deadline = Date.now() + CLOCK_READY_TIMEOUT;
-  let status = "advancing";
+  const readStatus = async () =>
+    (await client.testHelpers.testClocks.retrieve(clock)).status;
+  let status = await readStatus();
   while (status !== "ready" && Date.now() < deadline) {
     await delay(CLOCK_POLL);
-    status = (await client.testHelpers.testClocks.retrieve(clock)).status;
+    status = await readStatus();
   }
   assert.equal(status, "ready", `test clock ${clock} never finished advancing`);
 }
