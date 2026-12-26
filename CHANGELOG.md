@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.4.1
+
+[compare changes](https://github.com/AntelopeJS/stripe/compare/v1.4.0...v1.4.1)
+
+### 🩹 Fixes
+
+- **deps:** Update antelopejs packages ([#117](https://github.com/AntelopeJS/stripe/pull/117))
+- **payment:** Delete customers under stripe 23, and run every suite in CI ([#123](https://github.com/AntelopeJS/stripe/pull/123))
+
+### 🏡 Chore
+
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.4 ([#112](https://github.com/AntelopeJS/stripe/pull/112))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.8 ([#113](https://github.com/AntelopeJS/stripe/pull/113))
+- **deps:** Update dependency @antelopejs/core to ~1.26.0 ([#114](https://github.com/AntelopeJS/stripe/pull/114))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.9 ([#115](https://github.com/AntelopeJS/stripe/pull/115))
+- **deps:** Update dependency @types/node to ^22.20.8 ([#116](https://github.com/AntelopeJS/stripe/pull/116))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.10 ([#118](https://github.com/AntelopeJS/stripe/pull/118))
+- **deps:** Update pnpm to v10.34.10 ([#119](https://github.com/AntelopeJS/stripe/pull/119))
+- **deps:** Update non-major dependencies ([#120](https://github.com/AntelopeJS/stripe/pull/120))
+- **deps:** Update dependency @antelopejs/tooling-configs to v0.11.13 ([#121](https://github.com/AntelopeJS/stripe/pull/121))
+- **deps:** Update antelopejs packages ([#122](https://github.com/AntelopeJS/stripe/pull/122))
+- **deps:** Update antelopejs packages ([#124](https://github.com/AntelopeJS/stripe/pull/124))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.4.0
 
 [compare changes](https://github.com/AntelopeJS/stripe/compare/v1.3.0...v1.4.0)
