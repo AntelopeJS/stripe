@@ -73,7 +73,7 @@ export async function DeleteCustomer(
 ): Promise<void> {
   const { client } = GetAccount(provider);
   await Translating(id, CUSTOMER_ENTITY, () =>
-    client.customers.del(id, { idempotencyKey }),
+    client.customers.del(id, {}, { idempotencyKey }),
   );
 }
 

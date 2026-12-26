@@ -99,9 +99,9 @@ pnpm format:check
 pnpm knip
 ```
 
-`pnpm test` builds, then runs `ajs module test .` on four offline files: `dist/test/provider-regressions.test.js`, `dist/test/webhook-events.test.js`, `dist/test/interface-stripe.test.js`, and `dist/test/redis-relay.test.js`. They use a mocked Stripe transport, signed fixtures, and a mock Redis, not a real Stripe account.
+`pnpm test` builds, then runs `ajs module test .`: the conformance suites of `interface-payment` and `interface-subscriptions`, and this module's own tests. They need no Stripe account. The test config starts a [local stand-in for Stripe's API](./src/test/stand-in/SOURCES.md), and Redis is a mock.
 
-`pnpm test:stripe` builds, then runs `ANTELOPE_STRIPE_TEST_MODE=live ajs module test .`. It needs a local `STRIPE_KEY` that starts with `sk_test_`. It refuses to run when `CI` is set, and it can create test-mode resources in your Stripe account. Run it before a release. A green offline run does not prove that the live Stripe API accepts the calls.
+`pnpm test:stripe` runs the same suites against Stripe's test mode. It needs a local `STRIPE_KEY` that starts with `sk_test_`. It refuses to run when `CI` is set, and it creates test-mode resources in your Stripe account. Run it before a release: the stand-in answers as Stripe's documentation says, and only a live run shows that Stripe does too.
 
 ## Part of AntelopeJS
 

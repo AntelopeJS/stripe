@@ -1,4 +1,4 @@
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { GetPayment } from "@antelopejs/interface-payment";
@@ -14,12 +14,13 @@ import {
 } from "@antelopejs/interface-subscriptions";
 
 import { DeliverWebhook as deliver } from "./signed-webhook";
+import { TestClient } from "./target";
 import { IsStripeId } from "../implementations/fields";
 
 const SUITE_TIMEOUT = 120_000;
 const HANDLER = "stripe-subscription-ownership";
 
-const client = new Stripe(process.env.STRIPE_KEY ?? "");
+const client = TestClient();
 const received: SubscriptionEvent[] = [];
 let foreign: Stripe.Subscription;
 let product: string;
