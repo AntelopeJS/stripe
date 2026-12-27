@@ -16,6 +16,7 @@ import { IsPaymentError } from "../../error-guards";
 import { IsStripeId, Lookup } from "../fields";
 import { SubscriptionProduct } from "./product";
 import { GetAccount } from "../payment/accounts";
+import { ToStripeAmount } from "../payment/amounts";
 import { IsOwnSubscription, ToSubscription } from "./mapping";
 import { ToPayment, WriteMetadata } from "../payment/mapping";
 import {
@@ -57,7 +58,7 @@ function createParams(
         price_data: {
           currency: request.amount.currency.toLowerCase(),
           product,
-          unit_amount: request.amount.value,
+          unit_amount: ToStripeAmount(request.amount),
           recurring: {
             interval: request.interval,
             interval_count: request.intervalCount ?? 1,

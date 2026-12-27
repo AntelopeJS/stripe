@@ -1,7 +1,6 @@
 import Stripe from "stripe";
 import { PaymentError } from "@antelopejs/interface-payment";
 import type {
-  Amount,
   CardDetails,
   Dispute,
   Payment,
@@ -14,6 +13,7 @@ import type {
   RefundStatus,
 } from "@antelopejs/interface-payment";
 
+import { ToMinorUnits } from "./amounts";
 import { Expanded, IsStripeId, Lookup } from "../fields";
 
 /** Metadata key the caller's own reference is round-tripped through. */
@@ -65,10 +65,6 @@ const METHOD_TYPE_BY_STRIPE = {
   sepa_debit: "bank_account",
   us_bank_account: "bank_account",
 } satisfies Partial<Record<Stripe.PaymentMethod.Type, PaymentMethodType>>;
-
-function ToMinorUnits(value: number, currency: string): Amount {
-  return { value, currency: currency.toUpperCase() };
-}
 
 export function ToEpochMillis(seconds: number): number {
   return seconds * MILLIS_PER_SECOND;

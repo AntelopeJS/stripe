@@ -6,6 +6,7 @@ import {
   type SubscriptionStatus,
 } from "@antelopejs/interface-subscriptions";
 
+import { ToMinorUnits } from "../payment/amounts";
 import { Expanded, IsStripeId } from "../fields";
 import { REFERENCE_KEY, ReadMetadata, ToEpochMillis } from "../payment/mapping";
 
@@ -85,10 +86,7 @@ export function ToSubscription(
     reference,
     customer: idOf(subscription.customer) ?? "",
     paymentMethod: idOf(subscription.default_payment_method) ?? "",
-    amount: {
-      value: item.price.unit_amount ?? 0,
-      currency: item.price.currency.toUpperCase(),
-    },
+    amount: ToMinorUnits(item.price.unit_amount ?? 0, item.price.currency),
     interval: toInterval(item.price.recurring?.interval),
     intervalCount: item.price.recurring?.interval_count ?? 1,
     status,

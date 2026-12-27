@@ -8,6 +8,7 @@ import type {
 
 import { GetAccount } from "./accounts";
 import { ToPayment, WriteMetadata } from "./mapping";
+import { AssertCurrency, ToStripeAmount } from "./amounts";
 import { TranslateError, Translating } from "./errors";
 import { MarkSubscriptionCharge } from "./subscription-marker";
 
@@ -34,7 +35,7 @@ function buildParams(
   request: PaymentRequest,
 ): Stripe.PaymentIntentCreateParams {
   const params: Stripe.PaymentIntentCreateParams = {
-    amount: request.amount.value,
+    amount: ToStripeAmount(request.amount),
     currency: request.amount.currency.toLowerCase(),
     metadata: WriteMetadata(request.reference, request.metadata),
     confirm: Boolean(request.paymentMethod),
@@ -45,12 +46,15 @@ function buildParams(
   if (request.description) params.description = request.description;
   if (request.offSession) params.off_session = true;
   if (request.savePaymentMethod) params.setup_future_usage = "off_session";
-  if (request.returnUrl) {
+  if (request.returnUrl && params.confirm) {
     return { ...params, return_url: request.returnUrl };
   }
   return {
     ...params,
-    automatic_payment_methods: { enabled: true, allow_redirects: "never" },
+    automatic_payment_methods: {
+      enabled: true,
+      allow_redirects: request.returnUrl ? "always" : "never",
+    },
   };
 }
 
@@ -114,9 +118,10 @@ export async function CapturePayment(
 ): Promise<Payment> {
   const { client } = GetAccount(provider);
   return Translating(id, PAYMENT_ENTITY, async () => {
+    if (amount) await AssertCurrency(client, id, amount);
     await client.paymentIntents.capture(
       id,
-      amount ? { amount_to_capture: amount.value } : {},
+      amount ? { amount_to_capture: ToStripeAmount(amount) } : {},
       { idempotencyKey },
     );
     return ToPayment(
