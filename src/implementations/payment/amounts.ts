@@ -1,4 +1,5 @@
-import type { Amount } from "@antelopejs/interface-payment";
+import Stripe from "stripe";
+import { type Amount, PaymentError } from "@antelopejs/interface-payment";
 
 /**
  * Currencies without a subunit that Stripe still takes with two decimals: it
@@ -22,4 +23,23 @@ export function ToMinorUnits(value: number, currency: string): Amount {
     value: value / stripeUnits(currency),
     currency: currency.toUpperCase(),
   };
+}
+
+/**
+ * Refuses an amount in another currency than the payment's. Stripe takes a bare
+ * integer to capture or refund, and reads it in the payment's own currency.
+ *
+ * @throws PaymentError if the currencies differ
+ */
+export async function AssertCurrency(
+  client: Stripe,
+  payment: string,
+  amount: Amount,
+): Promise<void> {
+  const { currency } = await client.paymentIntents.retrieve(payment);
+  if (currency.toUpperCase() !== amount.currency.toUpperCase()) {
+    throw new PaymentError(
+      `Payment ${payment} is in ${currency.toUpperCase()}, not in ${amount.currency}`,
+    );
+  }
 }

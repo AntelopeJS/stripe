@@ -8,7 +8,7 @@ import type {
 
 import { GetAccount } from "./accounts";
 import { ToPayment, WriteMetadata } from "./mapping";
-import { ToStripeAmount } from "./amounts";
+import { AssertCurrency, ToStripeAmount } from "./amounts";
 import { TranslateError, Translating } from "./errors";
 import { MarkSubscriptionCharge } from "./subscription-marker";
 
@@ -118,6 +118,7 @@ export async function CapturePayment(
 ): Promise<Payment> {
   const { client } = GetAccount(provider);
   return Translating(id, PAYMENT_ENTITY, async () => {
+    if (amount) await AssertCurrency(client, id, amount);
     await client.paymentIntents.capture(
       id,
       amount ? { amount_to_capture: ToStripeAmount(amount) } : {},

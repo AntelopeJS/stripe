@@ -9,7 +9,7 @@ import { Translating } from "./errors";
 import { GetAccount } from "./accounts";
 import { Lookup } from "../fields";
 import { ToRefund, WriteMetadata } from "./mapping";
-import { ToStripeAmount } from "./amounts";
+import { AssertCurrency, ToStripeAmount } from "./amounts";
 
 /**
  * Stripe leaves the refund endpoint's amount rejections uncoded ("Refund amount
@@ -66,6 +66,9 @@ export async function RefundPayment(
 ): Promise<Refund> {
   const { client } = GetAccount(provider);
   return Translating(request.payment, REFUNDED_PAYMENT, async () => {
+    if (request.amount) {
+      await AssertCurrency(client, request.payment, request.amount);
+    }
     return ToRefund(
       await client.refunds.create(refundParams(request), { idempotencyKey }),
     );

@@ -116,6 +116,33 @@ describe("[stripe] currencies Stripe takes in hundredths of their minor unit", f
   });
 });
 
+describe("[stripe] an amount in another currency than the payment's", function () {
+  this.timeout(SUITE_TIMEOUT);
+
+  it("is not refunded", async () => {
+    const { id } = await pay({ value: 5000, currency: "EUR" });
+
+    await assert.rejects(
+      RefundPayment(
+        { payment: id, amount: { value: 500, currency: "JPY" } },
+        key(),
+      ),
+      { name: "PaymentError" },
+    );
+    assert.equal((await GetPayment(id)).amountRefunded.value, 0);
+  });
+
+  it("is not captured", async () => {
+    const { id } = await pay({ value: 5000, currency: "EUR" }, true);
+
+    await assert.rejects(
+      CapturePayment(id, key(), { value: 500, currency: "JPY" }),
+      { name: "PaymentError" },
+    );
+    assert.equal((await GetPayment(id)).status, "authorized");
+  });
+});
+
 describe("[stripe] a payment created before the payer picks a method", () => {
   it("accepts the returnUrl the contract asks for", async () => {
     const payment = await CreatePayment(
