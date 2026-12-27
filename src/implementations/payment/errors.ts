@@ -13,10 +13,15 @@ const RESOURCE_MISSING = "resource_missing";
 const STATE_CODES = new Set([
   "amount_too_large",
   "amount_too_small",
+  "capture_charge_authorization_expired",
+  "capture_unauthorized_payment",
   "payment_intent_unexpected_state",
   "charge_already_captured",
   "charge_already_refunded",
   "charge_disputed",
+  "charge_expired_for_capture",
+  "charge_not_refundable",
+  "refund_disputed_payment",
   "payment_intent_incompatible_payment_method",
   "setup_intent_unexpected_state",
 ]);
