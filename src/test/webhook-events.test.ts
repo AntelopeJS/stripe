@@ -20,13 +20,14 @@ const signer = new Stripe("sk_test_unused_for_signing_only");
 function deliver(
   type: string,
   object: Stripe.Event.Data.Object,
+  previous?: WireObject,
 ): Promise<PaymentEvent | undefined> {
   const payload = JSON.stringify({
     id: `evt_${type.replace(/\W/g, "_")}`,
     object: "event",
     created: CREATED_SECONDS,
     type,
-    data: { object },
+    data: { object, previous_attributes: previous },
   });
   const signature = signer.webhooks.generateTestHeaderString({
     payload,
@@ -275,5 +276,34 @@ describe("[stripe] webhook refunds, disputes and rejection", () => {
       WebhookVerificationError,
       "the signature covers the bytes, so an edited amount must not verify",
     );
+  });
+});
+
+describe("[stripe] webhook refund updates", () => {
+  before(function () {
+    if (!SECRET) this.skip();
+  });
+
+  it("reports a refund as settled once, not again when Stripe adds its reference", async () => {
+    const refund = {
+      id: "re_webhook",
+      object: "refund",
+      amount: REFUNDED,
+      currency: "eur",
+      created: CREATED_SECONDS,
+      status: "succeeded",
+      payment_intent: "pi_webhook",
+      metadata: {},
+    };
+
+    const settled = await deliver("refund.updated", refund, {
+      status: "pending",
+    });
+    const annotated = await deliver("refund.updated", refund, {
+      destination_details: { card: { reference_status: "pending" } },
+    });
+
+    assert.equal(settled?.type, "refund.succeeded");
+    assert.equal(annotated, undefined);
   });
 });

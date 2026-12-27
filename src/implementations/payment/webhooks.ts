@@ -46,6 +46,20 @@ function isEventIn<T extends object>(
   return Object.prototype.hasOwnProperty.call(table, event.type);
 }
 
+/**
+ * Whether an update left the refund's status alone. Stripe also sends
+ * `refund.updated` when metadata or a bank reference is added, after the event
+ * that reported the outcome.
+ */
+function keepsRefundStatus(event: Stripe.Event): boolean {
+  const previous = event.data.previous_attributes;
+  return (
+    event.type === "refund.updated" &&
+    previous !== undefined &&
+    !("status" in previous)
+  );
+}
+
 function readSignature(headers: WebhookRequest["headers"]): string {
   const raw = Object.entries(headers).find(
     ([name]) => name.toLowerCase() === SIGNATURE_HEADER,
@@ -91,7 +105,7 @@ async function buildEvent(
 
   if (isEventIn(REFUND_EVENTS, event)) {
     const refund = ToRefund(event.data.object);
-    if (refund.status === "pending") {
+    if (refund.status === "pending" || keepsRefundStatus(event)) {
       return undefined;
     }
     return {
