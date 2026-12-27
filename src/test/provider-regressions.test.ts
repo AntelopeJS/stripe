@@ -7,6 +7,7 @@ import {
   type SubscriptionRequest,
 } from "@antelopejs/interface-subscriptions";
 
+import { ClientOptions } from "./target";
 import type { WireObject } from "./wire";
 import { SignedWebhook } from "./signed-webhook";
 import {
@@ -14,12 +15,14 @@ import {
   IsSubscriptionPaymentError,
 } from "../error-guards";
 import { Lookup } from "../implementations/fields";
+import { RefundPayment } from "../implementations/payment/refunds";
 import { VerifyWebhook } from "../implementations/payment/webhooks";
 import { RegisterAccount } from "../implementations/payment/accounts";
 import { CreateCheckoutSession } from "../implementations/payment/checkout";
 import {
   CancelSubscription,
   CreateSubscription,
+  GetSubscription,
 } from "../implementations/subscriptions/subscriptions";
 
 const PROVIDER = "provider-regression-tests";
@@ -340,6 +343,32 @@ describe("[stripe] cancelling a subscription with an unknown timing", () => {
       untyped.cancel("sub_any", "idempotency-key", "constructor", PROVIDER),
       InvalidSubscriptionRequestError,
     );
+  });
+});
+
+describe("[stripe] calling with a key Stripe refuses", () => {
+  before(() => {
+    RegisterAccount(
+      PROVIDER,
+      new Stripe(
+        "sk_test_refused",
+        ClientOptions(process.env.STRIPE_STAND_IN_PORT),
+      ),
+      SECRET,
+    );
+  });
+
+  it("does not report a refund as refused by the payment's state", async () => {
+    await assert.rejects(
+      RefundPayment({ payment: "pi_any" }, "refused-key", PROVIDER),
+      { name: "PaymentError" },
+    );
+  });
+
+  it("does not report a subscription read as an invalid request", async () => {
+    await assert.rejects(GetSubscription("sub_any", PROVIDER), {
+      name: "SubscriptionError",
+    });
   });
 });
 

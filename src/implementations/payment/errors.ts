@@ -52,13 +52,13 @@ function notFound(
   return new PaymentNotFoundError(id, entity, code);
 }
 
-const INVALID_REQUEST = "invalid_request_error";
-
 /**
- * An uncoded rejection only counts as a state problem when Stripe classed it as
+ * An uncoded rejection only counts as a state problem when Stripe answered it as
  * an invalid request. Authentication failures, API errors and connection
  * failures also carry no code, and reporting one of those as "this payment
- * cannot be refunded" turns a retryable outage into a permanent refusal.
+ * cannot be refunded" turns a retryable outage into a permanent refusal. The
+ * SDK's class tells them apart by HTTP status; Stripe's own `type` does not,
+ * because a refused API key is an `invalid_request_error` too.
  */
 function isState(
   error: Stripe.errors.StripeError,
@@ -70,7 +70,7 @@ function isState(
   return (
     Boolean(context.uncodedIsState) &&
     !error.code &&
-    error.rawType === INVALID_REQUEST
+    error instanceof Stripe.errors.StripeInvalidRequestError
   );
 }
 

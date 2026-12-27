@@ -10,7 +10,6 @@ import { Lookup } from "../fields";
 
 const RESOURCE_MISSING = "resource_missing";
 const CANCELED_FIELDS = "invalid_canceled_subscription_fields";
-const INVALID_REQUEST = "invalid_request_error";
 
 type Translation = (error: Stripe.errors.StripeError, id: string) => Error;
 
@@ -36,7 +35,7 @@ export function TranslateSubscriptionError<Cause>(
   if (!(error instanceof Stripe.errors.StripeError)) return error;
   const translate = error.code ? Lookup(BY_CODE, error.code) : undefined;
   if (translate) return translate(error, id);
-  if (error.rawType === INVALID_REQUEST) {
+  if (error instanceof Stripe.errors.StripeInvalidRequestError) {
     return new InvalidSubscriptionRequestError(error.message, error.code);
   }
   return new SubscriptionError(
