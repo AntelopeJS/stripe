@@ -372,6 +372,39 @@ describe("[stripe] calling with a key Stripe refuses", () => {
   });
 });
 
+describe("[stripe] cancelling a subscription Stripe no longer finds", () => {
+  it("reports an outage of the read that looks for a replay", async () => {
+    const owned = { id: "sub_test", metadata: { antelope_reference: "own" } };
+    const answers = [
+      response(owned),
+      response(
+        {
+          error: {
+            type: "invalid_request_error",
+            code: "resource_missing",
+            message: "No such subscription",
+          },
+        },
+        404,
+      ),
+      response({ error: { type: "api_error", message: "unavailable" } }, 503),
+    ];
+    const client = new Stripe("sk_test_fixture", {
+      maxNetworkRetries: 0,
+      httpClient: Stripe.createFetchHttpClient(async () => {
+        const answer = answers.shift();
+        assert.ok(answer, "Unexpected provider request");
+        return answer;
+      }),
+    });
+    RegisterAccount(PROVIDER, client, SECRET);
+    await assert.rejects(
+      CancelSubscription("sub_test", "cancel-key", "now", PROVIDER),
+      { name: "SubscriptionError", message: "unavailable" },
+    );
+  });
+});
+
 describe("[stripe] mapping a subscription with an unsupported billing interval", () => {
   afterEach(() => mock.restoreAll());
 
