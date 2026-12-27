@@ -45,12 +45,15 @@ function buildParams(
   if (request.description) params.description = request.description;
   if (request.offSession) params.off_session = true;
   if (request.savePaymentMethod) params.setup_future_usage = "off_session";
-  if (request.returnUrl) {
+  if (request.returnUrl && params.confirm) {
     return { ...params, return_url: request.returnUrl };
   }
   return {
     ...params,
-    automatic_payment_methods: { enabled: true, allow_redirects: "never" },
+    automatic_payment_methods: {
+      enabled: true,
+      allow_redirects: request.returnUrl ? "always" : "never",
+    },
   };
 }
 
