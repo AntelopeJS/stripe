@@ -8,6 +8,7 @@ import type {
 
 import { Translating } from "./errors";
 import { GetAccount } from "./accounts";
+import { ToStripeAmount } from "./amounts";
 import { Expanded, IsStripeId, Lookup } from "../fields";
 import { ToEpochMillis, ToPaymentStatus, WriteMetadata } from "./mapping";
 
@@ -33,7 +34,7 @@ function lineItem(
     quantity: 1,
     price_data: {
       currency: request.amount.currency.toLowerCase(),
-      unit_amount: request.amount.value,
+      unit_amount: ToStripeAmount(request.amount),
       product_data: { name: request.description ?? request.reference },
     },
   };

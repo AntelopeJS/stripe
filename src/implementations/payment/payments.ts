@@ -8,6 +8,7 @@ import type {
 
 import { GetAccount } from "./accounts";
 import { ToPayment, WriteMetadata } from "./mapping";
+import { ToStripeAmount } from "./amounts";
 import { TranslateError, Translating } from "./errors";
 import { MarkSubscriptionCharge } from "./subscription-marker";
 
@@ -34,7 +35,7 @@ function buildParams(
   request: PaymentRequest,
 ): Stripe.PaymentIntentCreateParams {
   const params: Stripe.PaymentIntentCreateParams = {
-    amount: request.amount.value,
+    amount: ToStripeAmount(request.amount),
     currency: request.amount.currency.toLowerCase(),
     metadata: WriteMetadata(request.reference, request.metadata),
     confirm: Boolean(request.paymentMethod),
@@ -119,7 +120,7 @@ export async function CapturePayment(
   return Translating(id, PAYMENT_ENTITY, async () => {
     await client.paymentIntents.capture(
       id,
-      amount ? { amount_to_capture: amount.value } : {},
+      amount ? { amount_to_capture: ToStripeAmount(amount) } : {},
       { idempotencyKey },
     );
     return ToPayment(

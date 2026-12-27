@@ -9,6 +9,7 @@ import { Translating } from "./errors";
 import { GetAccount } from "./accounts";
 import { Lookup } from "../fields";
 import { ToRefund, WriteMetadata } from "./mapping";
+import { ToStripeAmount } from "./amounts";
 
 /**
  * Stripe leaves the refund endpoint's amount rejections uncoded ("Refund amount
@@ -54,7 +55,7 @@ function refundParams(request: RefundRequest): Stripe.RefundCreateParams {
       ...reasonMetadata(request.reason),
     }),
   };
-  if (request.amount) params.amount = request.amount.value;
+  if (request.amount) params.amount = ToStripeAmount(request.amount);
   return { ...params, ...toReason(request.reason) };
 }
 
@@ -64,11 +65,11 @@ export async function RefundPayment(
   provider?: string,
 ): Promise<Refund> {
   const { client } = GetAccount(provider);
-  return Translating(request.payment, REFUNDED_PAYMENT, async () =>
-    ToRefund(
+  return Translating(request.payment, REFUNDED_PAYMENT, async () => {
+    return ToRefund(
       await client.refunds.create(refundParams(request), { idempotencyKey }),
-    ),
-  );
+    );
+  });
 }
 
 export async function GetRefund(
