@@ -7,6 +7,7 @@ import {
   type SubscriptionRequest,
 } from "@antelopejs/interface-subscriptions";
 
+import { ClientOptions } from "./target";
 import type { WireObject } from "./wire";
 import { SignedWebhook } from "./signed-webhook";
 import {
@@ -14,12 +15,14 @@ import {
   IsSubscriptionPaymentError,
 } from "../error-guards";
 import { Lookup } from "../implementations/fields";
+import { RefundPayment } from "../implementations/payment/refunds";
 import { VerifyWebhook } from "../implementations/payment/webhooks";
 import { RegisterAccount } from "../implementations/payment/accounts";
 import { CreateCheckoutSession } from "../implementations/payment/checkout";
 import {
   CancelSubscription,
   CreateSubscription,
+  GetSubscription,
 } from "../implementations/subscriptions/subscriptions";
 
 const PROVIDER = "provider-regression-tests";
@@ -339,6 +342,65 @@ describe("[stripe] cancelling a subscription with an unknown timing", () => {
     await assert.rejects(
       untyped.cancel("sub_any", "idempotency-key", "constructor", PROVIDER),
       InvalidSubscriptionRequestError,
+    );
+  });
+});
+
+describe("[stripe] calling with a key Stripe refuses", () => {
+  before(() => {
+    RegisterAccount(
+      PROVIDER,
+      new Stripe(
+        "sk_test_refused",
+        ClientOptions(process.env.STRIPE_STAND_IN_PORT),
+      ),
+      SECRET,
+    );
+  });
+
+  it("does not report a refund as refused by the payment's state", async () => {
+    await assert.rejects(
+      RefundPayment({ payment: "pi_any" }, "refused-key", PROVIDER),
+      { name: "PaymentError" },
+    );
+  });
+
+  it("does not report a subscription read as an invalid request", async () => {
+    await assert.rejects(GetSubscription("sub_any", PROVIDER), {
+      name: "SubscriptionError",
+    });
+  });
+});
+
+describe("[stripe] cancelling a subscription Stripe no longer finds", () => {
+  it("reports an outage of the read that looks for a replay", async () => {
+    const owned = { id: "sub_test", metadata: { antelope_reference: "own" } };
+    const answers = [
+      response(owned),
+      response(
+        {
+          error: {
+            type: "invalid_request_error",
+            code: "resource_missing",
+            message: "No such subscription",
+          },
+        },
+        404,
+      ),
+      response({ error: { type: "api_error", message: "unavailable" } }, 503),
+    ];
+    const client = new Stripe("sk_test_fixture", {
+      maxNetworkRetries: 0,
+      httpClient: Stripe.createFetchHttpClient(async () => {
+        const answer = answers.shift();
+        assert.ok(answer, "Unexpected provider request");
+        return answer;
+      }),
+    });
+    RegisterAccount(PROVIDER, client, SECRET);
+    await assert.rejects(
+      CancelSubscription("sub_test", "cancel-key", "now", PROVIDER),
+      { name: "SubscriptionError", message: "unavailable" },
     );
   });
 });

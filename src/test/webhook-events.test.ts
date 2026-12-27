@@ -111,6 +111,33 @@ describe("[stripe] webhook event normalisation", () => {
     assert.ok(event?.payment?.failure?.message);
   });
 
+  for (const [error, expected] of [
+    [{ code: "invalid_number" }, "incorrect_details"],
+    [{ code: "invalid_cvc" }, "incorrect_details"],
+    [{ code: "invalid_expiry_year" }, "incorrect_details"],
+    [{ code: "incorrect_zip" }, "incorrect_details"],
+    [
+      { code: "card_declined", decline_code: "invalid_number" },
+      "incorrect_details",
+    ],
+    [
+      { code: "card_declined", decline_code: "processing_error" },
+      "processing_error",
+    ],
+  ] as const) {
+    it(`reads ${Object.values(error).join(" / ")} as ${expected}`, async () => {
+      const event = await deliver(
+        "payment_intent.payment_failed",
+        intent({
+          status: "requires_payment_method",
+          last_payment_error: { ...error, message: "refused" },
+        }),
+      );
+
+      assert.equal(event?.payment?.failure?.code, expected);
+    });
+  }
+
   it("reports a canceled intent", async () => {
     const event = await deliver(
       "payment_intent.canceled",

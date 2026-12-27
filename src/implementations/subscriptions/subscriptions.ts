@@ -203,14 +203,13 @@ async function replayedOrMissing(
   id: string,
   idempotencyKey: string,
 ): Promise<Subscription | Error> {
-  const existing = await client.subscriptions
-    .retrieve(id, { expand: EXPAND_LATEST_PAYMENT })
-    .catch(() => null);
+  const existing = await TranslatingSubscription(id, () =>
+    client.subscriptions.retrieve(id, { expand: EXPAND_LATEST_PAYMENT }),
+  );
   const isReplay =
-    existing?.cancellation_details?.comment ===
-    cancellationMark(idempotencyKey);
-  if (existing && isReplay) return ToSubscription(existing);
-  if (existing?.status === "canceled") {
+    existing.cancellation_details?.comment === cancellationMark(idempotencyKey);
+  if (isReplay) return ToSubscription(existing);
+  if (existing.status === "canceled") {
     return new InvalidSubscriptionStateError(
       `Subscription ${id} has ended`,
       "canceled",

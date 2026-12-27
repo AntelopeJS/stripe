@@ -31,21 +31,21 @@ const STATUS_BY_INTENT_STATUS = {
   succeeded: "succeeded",
 } satisfies Record<Stripe.PaymentIntent.Status, PaymentStatus>;
 
-const FAILURE_BY_DECLINE_CODE = {
+/** Keyed by decline codes and error codes alike: Stripe reports the same reason as either. */
+const FAILURE_BY_STRIPE = {
+  authentication_not_handled: "authentication_failed",
   authentication_required: "authentication_failed",
   expired_card: "expired_card",
+  incorrect_address: "incorrect_details",
   incorrect_cvc: "incorrect_details",
   incorrect_number: "incorrect_details",
+  incorrect_postal_code: "incorrect_details",
+  incorrect_zip: "incorrect_details",
   insufficient_funds: "insufficient_funds",
+  invalid_cvc: "incorrect_details",
   invalid_expiry_month: "incorrect_details",
   invalid_expiry_year: "incorrect_details",
-} satisfies Record<string, PaymentFailureCode>;
-
-const FAILURE_BY_CODE = {
-  card_declined: "declined",
-  expired_card: "expired_card",
-  incorrect_cvc: "incorrect_details",
-  incorrect_number: "incorrect_details",
+  invalid_number: "incorrect_details",
   payment_intent_authentication_failure: "authentication_failed",
   processing_error: "processing_error",
 } satisfies Record<string, PaymentFailureCode>;
@@ -122,8 +122,8 @@ function ToFailure(
     return undefined;
   }
   const code =
-    Lookup(FAILURE_BY_DECLINE_CODE, error.decline_code ?? "") ??
-    Lookup(FAILURE_BY_CODE, error.code ?? "") ??
+    Lookup(FAILURE_BY_STRIPE, error.decline_code ?? "") ??
+    Lookup(FAILURE_BY_STRIPE, error.code ?? "") ??
     "declined";
   return {
     code,

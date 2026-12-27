@@ -81,6 +81,24 @@ describe("[stripe] translating provider errors", () => {
     );
   });
 
+  for (const code of [
+    "capture_charge_authorization_expired",
+    "capture_unauthorized_payment",
+    "charge_expired_for_capture",
+    "charge_not_refundable",
+    "refund_disputed_payment",
+  ]) {
+    it(`reports ${code} as a state problem`, () => {
+      const refused = stripeError(Stripe.errors.StripeInvalidRequestError, {
+        type: "invalid_request_error",
+        code,
+      });
+      const translated = TranslateError(refused, "pi_x", { entity: "payment" });
+
+      assert.ok(HasErrorName(translated, "InvalidPaymentStateError"));
+    });
+  }
+
   it("leaves a non-Stripe failure alone", () => {
     const failure = new TypeError("something else entirely");
     assert.equal(TranslateError(failure, "pi_x", REFUND_CONTEXT), failure);
@@ -170,6 +188,13 @@ describe("[stripe] rejections the contract names", function () {
       (error) => IsPaymentError(error) && /no-such-account/.test(error.message),
       "a misspelled account name must not escape as a bare Error",
     );
+  });
+
+  it("names the payment, not a refund, when the payment to refund is missing", async () => {
+    await assert.rejects(RefundPayment({ payment: "pi_missing" }, key()), {
+      name: "PaymentNotFoundError",
+      message: "No such payment: pi_missing",
+    });
   });
 
   it("preserves a refund reason Stripe has no field for", async () => {
