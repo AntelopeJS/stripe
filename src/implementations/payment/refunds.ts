@@ -15,8 +15,8 @@ import { ToRefund, WriteMetadata } from "./mapping";
  * is greater than charge amount"), so an uncoded rejection here is a state
  * problem rather than a malformed call.
  */
-const REFUND_ENTITY = {
-  entity: "refund" as const,
+const REFUNDED_PAYMENT = {
+  entity: "payment" as const,
   uncodedIsState: true,
 };
 
@@ -64,7 +64,7 @@ export async function RefundPayment(
   provider?: string,
 ): Promise<Refund> {
   const { client } = GetAccount(provider);
-  return Translating(request.payment, REFUND_ENTITY, async () =>
+  return Translating(request.payment, REFUNDED_PAYMENT, async () =>
     ToRefund(
       await client.refunds.create(refundParams(request), { idempotencyKey }),
     ),

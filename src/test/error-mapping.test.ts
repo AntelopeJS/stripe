@@ -190,6 +190,13 @@ describe("[stripe] rejections the contract names", function () {
     );
   });
 
+  it("names the payment, not a refund, when the payment to refund is missing", async () => {
+    await assert.rejects(RefundPayment({ payment: "pi_missing" }, key()), {
+      name: "PaymentNotFoundError",
+      message: "No such payment: pi_missing",
+    });
+  });
+
   it("preserves a refund reason Stripe has no field for", async () => {
     const payment = await captured();
     const refund = await RefundPayment(
