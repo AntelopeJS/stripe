@@ -46,6 +46,7 @@ The response fields are checked against the SDK's types when the stand-in compil
 | Refunding more than is left: 400 without a code                                                           | recorded in `cf9607d`                                                                                                                        |
 | Refunding a charge refunded in full: 400 `charge_already_refunded`                                        | doc `error-codes`                                                                                                                            |
 | A new Checkout session is `open`, has no PaymentIntent and expires 24 hours later                         | doc `api/checkout/sessions/object`                                                                                                           |
+| A Checkout session's `customer` must be an existing customer                                              | doc `api/checkout/sessions/create`; the refusal is assumed                                                                                   |
 
 ## Customers
 

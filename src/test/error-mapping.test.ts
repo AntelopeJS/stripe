@@ -2,6 +2,8 @@ import Stripe from "stripe";
 import assert from "node:assert/strict";
 import {
   CapturePayment,
+  CreateCheckoutSession,
+  CreateCustomer,
   CreatePayment,
   GetPayment,
   InvalidPaymentStateError,
@@ -16,6 +18,7 @@ const CHARGE_VALUE = 2500;
 const TEST_METHOD = "pm_card_visa";
 const REFUND_CONTEXT = { entity: "refund" as const, uncodedIsState: true };
 const SUITE_TIMEOUT = 60_000;
+const RETURN_URL = "https://merchant.invalid/return";
 
 function key(): string {
   return `antelope-errors-${Math.random().toString(36).slice(2)}`;
@@ -206,4 +209,90 @@ describe("[stripe] rejections the contract names", function () {
 
     assert.equal(refund.metadata?.antelope_refund_reason, "other");
   });
+});
+
+describe("[stripe] a request that names a record Stripe does not have", function () {
+  this.timeout(SUITE_TIMEOUT);
+  const amount = { value: CHARGE_VALUE, currency: EUR };
+
+  it("names the saved method a payment cannot find", async () => {
+    const customer = await CreateCustomer({}, key());
+
+    await assert.rejects(
+      CreatePayment(
+        {
+          amount,
+          reference: key(),
+          customer: customer.id,
+          paymentMethod: "pm_missing",
+          offSession: true,
+        },
+        key(),
+      ),
+      {
+        name: "CustomerNotFoundError",
+        message: "No such payment method: pm_missing",
+      },
+    );
+  });
+
+  it("names the customer a payment cannot find, not its method", async () => {
+    await assert.rejects(
+      CreatePayment(
+        {
+          amount,
+          reference: key(),
+          customer: "cus_missing",
+          paymentMethod: TEST_METHOD,
+          offSession: true,
+        },
+        key(),
+      ),
+      {
+        name: "CustomerNotFoundError",
+        message: "No such customer: cus_missing",
+      },
+    );
+  });
+
+  it("names the customer a checkout session cannot find", async () => {
+    await assert.rejects(
+      CreateCheckoutSession(
+        {
+          amount,
+          reference: key(),
+          customer: "cus_missing",
+          successUrl: RETURN_URL,
+          cancelUrl: RETURN_URL,
+        },
+        key(),
+      ),
+      {
+        name: "CustomerNotFoundError",
+        message: "No such customer: cus_missing",
+      },
+    );
+  });
+});
+
+describe("[stripe] charging a present payer without a returnUrl", () => {
+  it("is refused before a payment exists, so the key still works", async () => {
+    const request = {
+      amount: { value: CHARGE_VALUE, currency: EUR },
+      reference: key(),
+      paymentMethod: TEST_METHOD,
+    };
+    const idempotencyKey = key();
+
+    await assert.rejects(
+      CreatePayment(request, idempotencyKey),
+      (error) => IsPaymentError(error) && /returnUrl/.test(error.message),
+    );
+    const payment = await CreatePayment(
+      { ...request, returnUrl: RETURN_URL },
+      idempotencyKey,
+    );
+
+    assert.equal(payment.status, "succeeded");
+  }).timeout(SUITE_TIMEOUT);
 });

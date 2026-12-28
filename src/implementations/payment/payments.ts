@@ -26,6 +26,11 @@ function assertConsistent(request: PaymentRequest): void {
       "An off-session payment needs a saved paymentMethod to charge",
     );
   }
+  if (request.paymentMethod && !request.offSession && !request.returnUrl) {
+    throw new PaymentError(
+      "An on-session payment needs a returnUrl: the bank may ask the payer to authenticate",
+    );
+  }
   if (request.savePaymentMethod && !request.customer) {
     throw new PaymentError("savePaymentMethod requires a customer");
   }
@@ -78,8 +83,9 @@ export async function CreatePayment(
 ): Promise<Payment> {
   assertConsistent(request);
   const { client } = GetAccount(provider);
+  const params = buildParams(request);
   try {
-    const intent = await client.paymentIntents.create(buildParams(request), {
+    const intent = await client.paymentIntents.create(params, {
       idempotencyKey,
     });
     return ToPayment(intent);
@@ -91,7 +97,10 @@ export async function CreatePayment(
     if (declined) {
       return declined;
     }
-    throw TranslateError(error, request.paymentMethod ?? "", PAYMENT_ENTITY);
+    throw TranslateError(error, request.paymentMethod ?? "", {
+      ...PAYMENT_ENTITY,
+      sent: params,
+    });
   }
 }
 

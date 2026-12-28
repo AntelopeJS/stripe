@@ -93,7 +93,7 @@ export async function CreateCheckoutSession(
   };
   if (request.customer) params.customer = request.customer;
   if (request.locale) params.locale = request.locale;
-  return Translating("", SESSION_ENTITY, async () =>
+  return Translating("", { ...SESSION_ENTITY, sent: params }, async () =>
     toSession(
       await client.checkout.sessions.create(params, { idempotencyKey }),
     ),

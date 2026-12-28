@@ -269,9 +269,11 @@ export function CreateSession(account: Account, params: Params): WireObject {
   for (const [key, value] of Object.entries(metadata)) {
     params.only(`payment_intent_data[metadata][${key}]`, value);
   }
+  const named = params.text("customer");
   const session: SessionRecord = {
     id: NewId("cs_test"),
     created: account.now(),
+    customer: named ? CustomerOf(account, named, "customer").id : null,
     amount: AmountOf(params, `${PRICE}[unit_amount]`),
     currency: CurrencyOf(params, `${PRICE}[currency]`),
     metadata,

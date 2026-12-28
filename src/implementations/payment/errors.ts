@@ -8,6 +8,8 @@ import {
   PaymentNotFoundError,
 } from "@antelopejs/interface-payment";
 
+import { Lookup } from "../fields";
+
 const RESOURCE_MISSING = "resource_missing";
 
 const STATE_CODES = new Set([
@@ -36,7 +38,14 @@ export interface ErrorContext {
    * operation has to say what an uncoded rejection means for it.
    */
   uncodedIsState?: boolean;
+  /** The records the call named, under the parameters Stripe reports them by. */
+  sent?: { customer?: string; payment_method?: string };
 }
+
+const ENTITY_BY_PARAM = {
+  customer: "customer",
+  payment_method: "payment method",
+} satisfies Record<string, CustomerEntity>;
 
 const CUSTOMER_ENTITIES = new Set<string>(["customer", "payment method"]);
 
@@ -47,10 +56,15 @@ function isCustomerEntity(
 }
 
 function notFound(
+  { code, param = "" }: Stripe.errors.StripeError,
   id: string,
-  entity: PaymentEntity | CustomerEntity,
-  code?: string,
+  { entity, sent = {} }: ErrorContext,
 ): PaymentError {
+  const sentEntity = Lookup(ENTITY_BY_PARAM, param);
+  const sentId = Lookup(sent, param);
+  if (sentEntity && sentId) {
+    return new CustomerNotFoundError(sentId, sentEntity, code);
+  }
   if (isCustomerEntity(entity)) {
     return new CustomerNotFoundError(id, entity, code);
   }
@@ -87,7 +101,8 @@ function isState(
  * not belong to.
  *
  * @param error - The thrown value, which may not be a Stripe error at all
- * @param id - The identifier the call was made against, for the message
+ * @param id - The identifier the call was made against, for the message, unless
+ *   Stripe names one of `context.sent` as the missing record
  * @param context - What a missing resource and an uncoded rejection mean here
  */
 export function TranslateError<Cause>(
@@ -99,7 +114,7 @@ export function TranslateError<Cause>(
     return error;
   }
   if (error.code === RESOURCE_MISSING) {
-    return notFound(id, context.entity, error.code);
+    return notFound(error, id, context);
   }
   if (isState(error, context)) {
     return new InvalidPaymentStateError(
