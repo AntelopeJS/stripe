@@ -39,16 +39,6 @@ export function SignedWebhook(
   };
 }
 
-/** A delivery parsed back through Stripe's own verifier, as a typed event. */
-export function SignedEvent(
-  type: string,
-  object: Stripe.Event.Data.Object,
-  secret: string,
-): Stripe.Event {
-  const { payload, signature } = SignedPayload(type, object, secret);
-  return signer.webhooks.constructEvent(payload, signature, secret);
-}
-
 export function DeliverWebhook(type: string, object: Stripe.Event.Data.Object) {
   return VerifyWebhook(
     SignedWebhook(type, object, process.env.STRIPE_TEST_WEBHOOK_SECRET ?? ""),
