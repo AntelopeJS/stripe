@@ -12,6 +12,7 @@ import {
 import { ReadRelay, RelayMessage } from "./relay";
 import {
   ClearAccounts,
+  GetAccount,
   RegisterAccount,
 } from "./implementations/payment/accounts";
 
@@ -143,7 +144,7 @@ async function relayPaymentIntentChange(message: string): Promise<void> {
     const event = await client.webhooks.constructEventAsync(
       relay.payload,
       relay.signature,
-      stripeConfig.webhookSecret,
+      GetAccount().webhookSecret,
     );
     const object = event.data.object;
     if (object.object === "payment_intent") {
@@ -173,7 +174,7 @@ const makeStripeController = (api: ApiModule, path: string) => {
       @Parameter("stripe-signature", "header") signature: string,
     ) {
       const event = await client.webhooks
-        .constructEventAsync(body, signature, stripeConfig.webhookSecret)
+        .constructEventAsync(body, signature, GetAccount().webhookSecret)
         .catch(() => Promise.reject(new HTTPResult(403, "Unauthorized")));
 
       const object = event.data.object;
