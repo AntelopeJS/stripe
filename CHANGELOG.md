@@ -1,5 +1,32 @@
 # Changelog
 
+## v1.5.0
+
+[compare changes](https://github.com/AntelopeJS/stripe/compare/v1.4.1...v1.5.0)
+
+### 🩹 Fixes
+
+- Report Stripe failures as what they are, and give the real webhook path ([#126](https://github.com/AntelopeJS/stripe/pull/126))
+- **payment:** Charge and refund the amount, currency and refund outcome that were asked for ([#127](https://github.com/AntelopeJS/stripe/pull/127))
+- **payment:** Name the missing customer or method, and refuse an on-session charge without a returnUrl ([#128](https://github.com/AntelopeJS/stripe/pull/128))
+- **webhooks:** Refuse the example secret, and move to interface-payment 0.3 ([#130](https://github.com/AntelopeJS/stripe/pull/130))
+
+### 🏡 Chore
+
+- **deps:** Update antelopejs packages ([#125](https://github.com/AntelopeJS/stripe/pull/125))
+
+### ✅ Tests
+
+- Drop four tests that guard nothing, and build with TypeScript 7 ([#129](https://github.com/AntelopeJS/stripe/pull/129))
+
+#### ⚠️ Breaking Changes
+
+- **webhooks:** Refuse the example secret, and move to interface-payment 0.3 ([#130](https://github.com/AntelopeJS/stripe/pull/130))
+
+### ❤️ Contributors
+
+- Antony Rizzitelli
+
 ## v1.4.1
 
 [compare changes](https://github.com/AntelopeJS/stripe/compare/v1.4.0...v1.4.1)
