@@ -8,13 +8,29 @@ export interface Account {
 
 const accounts = new Map<string, Account>();
 const DEFAULT_ACCOUNT = "";
+/** Stand-ins this package has published where a signing secret belongs, so anyone can sign with them. */
+const PUBLISHED_PLACEHOLDERS: ReadonlySet<string> = new Set([
+  "your_stripe_webhook_secret",
+  "REPLACE_VIA_ENV",
+]);
+const NO_SECRET = "";
 
+/**
+ * Registers the client and the signing secret of an account. A published
+ * placeholder counts as no secret, and without one the Stripe SDK refuses every
+ * delivery.
+ */
 export function RegisterAccount(
   name: string | undefined,
   client: Stripe,
   webhookSecret: string,
 ): void {
-  accounts.set(name ?? DEFAULT_ACCOUNT, { client, webhookSecret });
+  accounts.set(name ?? DEFAULT_ACCOUNT, {
+    client,
+    webhookSecret: PUBLISHED_PLACEHOLDERS.has(webhookSecret)
+      ? NO_SECRET
+      : webhookSecret,
+  });
 }
 
 export function ClearAccounts(): void {

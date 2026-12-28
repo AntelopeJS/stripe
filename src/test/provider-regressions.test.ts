@@ -388,6 +388,21 @@ describe("[stripe] cancelling a subscription Stripe no longer finds", () => {
   });
 });
 
+describe("[stripe] a signing secret left at a published placeholder", () => {
+  for (const placeholder of ["your_stripe_webhook_secret", "REPLACE_VIA_ENV"]) {
+    it(`refuses a delivery signed with ${placeholder}`, async () => {
+      RegisterAccount(PROVIDER, new ProviderFixture().client, placeholder);
+      await assert.rejects(
+        VerifyWebhook(
+          SignedWebhook("payment_intent.succeeded", intent(), placeholder),
+          PROVIDER,
+        ),
+        { name: "WebhookVerificationError" },
+      );
+    });
+  }
+});
+
 describe("[stripe] mapping a subscription with an unsupported billing interval", () => {
   afterEach(() => mock.restoreAll());
 
