@@ -274,3 +274,25 @@ describe("[stripe] a request that names a record Stripe does not have", function
     );
   });
 });
+
+describe("[stripe] charging a present payer without a returnUrl", () => {
+  it("is refused before a payment exists, so the key still works", async () => {
+    const request = {
+      amount: { value: CHARGE_VALUE, currency: EUR },
+      reference: key(),
+      paymentMethod: TEST_METHOD,
+    };
+    const idempotencyKey = key();
+
+    await assert.rejects(
+      CreatePayment(request, idempotencyKey),
+      (error) => IsPaymentError(error) && /returnUrl/.test(error.message),
+    );
+    const payment = await CreatePayment(
+      { ...request, returnUrl: RETURN_URL },
+      idempotencyKey,
+    );
+
+    assert.equal(payment.status, "succeeded");
+  }).timeout(SUITE_TIMEOUT);
+});

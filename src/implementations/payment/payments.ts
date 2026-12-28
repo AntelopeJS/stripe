@@ -26,6 +26,11 @@ function assertConsistent(request: PaymentRequest): void {
       "An off-session payment needs a saved paymentMethod to charge",
     );
   }
+  if (request.paymentMethod && !request.offSession && !request.returnUrl) {
+    throw new PaymentError(
+      "An on-session payment needs a returnUrl: the bank may ask the payer to authenticate",
+    );
+  }
   if (request.savePaymentMethod && !request.customer) {
     throw new PaymentError("savePaymentMethod requires a customer");
   }
