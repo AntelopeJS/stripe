@@ -125,6 +125,7 @@ export function SessionWire(session: SessionRecord): WireObject {
     created: session.created,
     amount_total: session.amount,
     currency: session.currency,
+    customer: session.customer,
     expires_at: session.created + SESSION_LIFETIME_S,
     metadata: session.metadata,
     mode: "payment",

@@ -78,8 +78,9 @@ export async function CreatePayment(
 ): Promise<Payment> {
   assertConsistent(request);
   const { client } = GetAccount(provider);
+  const params = buildParams(request);
   try {
-    const intent = await client.paymentIntents.create(buildParams(request), {
+    const intent = await client.paymentIntents.create(params, {
       idempotencyKey,
     });
     return ToPayment(intent);
@@ -91,7 +92,10 @@ export async function CreatePayment(
     if (declined) {
       return declined;
     }
-    throw TranslateError(error, request.paymentMethod ?? "", PAYMENT_ENTITY);
+    throw TranslateError(error, request.paymentMethod ?? "", {
+      ...PAYMENT_ENTITY,
+      sent: params,
+    });
   }
 }
 

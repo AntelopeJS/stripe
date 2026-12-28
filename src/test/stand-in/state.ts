@@ -67,6 +67,7 @@ export interface RefundRecord {
 export interface SessionRecord {
   id: string;
   created: number;
+  customer: string | null;
   amount: number;
   currency: string;
   metadata: Record<string, string>;
