@@ -55,10 +55,6 @@ function intent(overrides: WireObject) {
 }
 
 describe("[stripe] webhook event normalisation", () => {
-  before(function () {
-    if (!SECRET) this.skip();
-  });
-
   it("normalises a succeeded intent, in minor units and epoch milliseconds", async () => {
     const event = await deliver(
       "payment_intent.succeeded",
@@ -152,10 +148,6 @@ describe("[stripe] webhook event normalisation", () => {
 });
 
 describe("[stripe] webhook refunds, disputes and rejection", () => {
-  before(function () {
-    if (!SECRET) this.skip();
-  });
-
   it("normalises a settled refund", async () => {
     const event = await deliver("refund.updated", {
       id: "re_webhook",
@@ -280,10 +272,6 @@ describe("[stripe] webhook refunds, disputes and rejection", () => {
 });
 
 describe("[stripe] webhook refund updates", () => {
-  before(function () {
-    if (!SECRET) this.skip();
-  });
-
   it("reports a refund as settled once, not again when Stripe adds its reference", async () => {
     const refund = {
       id: "re_webhook",

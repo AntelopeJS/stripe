@@ -1,8 +1,8 @@
-import Stripe from "stripe";
+import type Stripe from "stripe";
 import assert from "node:assert/strict";
 import { randomUUID } from "node:crypto";
 import { setTimeout as delay } from "node:timers/promises";
-import { GetPayment, VerifyWebhook } from "@antelopejs/interface-payment";
+import { GetPayment } from "@antelopejs/interface-payment";
 import {
   CancelSubscription,
   CreateSubscription,
@@ -17,6 +17,7 @@ import {
 } from "@antelopejs/interface-subscriptions";
 
 import { TestClient } from "./target";
+import { DeliverWebhook } from "./signed-webhook";
 import { IsSubscriptionPaymentError } from "../error-guards";
 import { IsStripeId } from "../implementations/fields";
 
@@ -34,7 +35,6 @@ const AMOUNT = { value: 1900, currency: "EUR" };
 const REFUSED_STATUSES: readonly string[] = ["failed", "canceled"];
 
 const client = TestClient();
-const signer = new Stripe("sk_test_unused_for_signing_only");
 const clocks: string[] = [];
 
 interface ClockPayer {
@@ -109,22 +109,7 @@ async function deliverAndCollect(
   const handler = `stripe-clock-${randomUUID()}`;
   SubscriptionEvents.register(handler, (event) => void collected.push(event));
   try {
-    const payload = JSON.stringify({
-      id: `evt_${randomUUID().replace(/-/g, "")}`,
-      object: "event",
-      created: Math.floor(Date.now() / SECOND_MS),
-      type,
-      data: { object },
-    });
-    await VerifyWebhook({
-      body: Buffer.from(payload),
-      headers: {
-        "stripe-signature": signer.webhooks.generateTestHeaderString({
-          payload,
-          secret: process.env.STRIPE_TEST_WEBHOOK_SECRET ?? "",
-        }),
-      },
-    });
+    await DeliverWebhook(type, object);
   } finally {
     SubscriptionEvents.unregister(handler);
   }
