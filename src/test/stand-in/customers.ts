@@ -1,7 +1,7 @@
 import type { WireObject } from "../wire";
 import { EndNow } from "./lifecycle";
 import { Lookup } from "../../implementations/fields";
-import { CustomerWire, PaymentMethodWire } from "./render";
+import { CustomerWire, DECLINE, PaymentMethodWire } from "./render";
 import {
   Found,
   Invalid,
@@ -152,11 +152,7 @@ export function AttachPaymentMethod(
   const customer = CustomerOf(account, params.required("customer"), "customer");
   const method = FindOrCreateMethod(account, id);
   if (!method.card.attaches) {
-    throw new StandInError(402, {
-      type: "card_error",
-      code: "card_declined",
-      message: "Your card was declined.",
-    });
+    throw new StandInError(402, { ...DECLINE });
   }
   method.customer = customer.id;
   return PaymentMethodWire(method);

@@ -3,6 +3,8 @@ import { mock } from "node:test";
 import assert from "node:assert/strict";
 import {
   InvalidSubscriptionRequestError,
+  isSubscriptionError,
+  isSubscriptionPaymentError,
   type Subscription,
   type SubscriptionRequest,
 } from "@antelopejs/interface-subscriptions";
@@ -10,10 +12,6 @@ import {
 import { ClientOptions } from "./target";
 import type { WireObject } from "./wire";
 import { SignedWebhook } from "./signed-webhook";
-import {
-  IsSubscriptionError,
-  IsSubscriptionPaymentError,
-} from "../error-guards";
 import { Lookup } from "../implementations/fields";
 import { RefundPayment } from "../implementations/payment/refunds";
 import { VerifyWebhook } from "../implementations/payment/webhooks";
@@ -282,7 +280,7 @@ describe("[stripe] provider boundary regressions without credentials", () => {
     await assert.rejects(
       CreateSubscription(REQUEST, "declined", PROVIDER),
       (error) => {
-        assert.ok(IsSubscriptionError(error));
+        assert.ok(isSubscriptionError(error));
         assert.equal(error.message, "unavailable");
         return true;
       },
@@ -291,7 +289,7 @@ describe("[stripe] provider boundary regressions without credentials", () => {
     await assert.rejects(
       CreateSubscription(REQUEST, "declined", PROVIDER),
       (error) => {
-        assert.ok(IsSubscriptionPaymentError(error));
+        assert.ok(isSubscriptionPaymentError(error));
         assert.equal(error.providerCode, "insufficient_funds");
         assert.equal(error.payment.id, "pi_test");
         return true;
@@ -301,7 +299,7 @@ describe("[stripe] provider boundary regressions without credentials", () => {
     await assert.rejects(
       CreateSubscription(REQUEST, "generic", PROVIDER),
       (error) => {
-        assert.ok(IsSubscriptionPaymentError(error));
+        assert.ok(isSubscriptionPaymentError(error));
         assert.equal(error.providerCode, "card_declined");
         return true;
       },

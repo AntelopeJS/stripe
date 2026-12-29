@@ -47,18 +47,12 @@ function idOf(field: string | { id: string } | null): string | undefined {
 }
 
 function LatestInvoicePayment(
-  invoice: Stripe.Invoice | null,
+  invoice: Stripe.Invoice | undefined,
 ): string | undefined {
   const payment = invoice?.payments?.data.find(
     (entry) => entry.payment.type === "payment_intent",
   );
   return payment ? idOf(payment.payment.payment_intent ?? null) : undefined;
-}
-
-function latestInvoice(
-  subscription: Stripe.Subscription,
-): Stripe.Invoice | null {
-  return Expanded(subscription.latest_invoice) ?? null;
 }
 
 function ending(
@@ -76,7 +70,7 @@ function ending(
 
 export function ToSubscription(
   subscription: Stripe.Subscription,
-  latestPayment = LatestInvoicePayment(latestInvoice(subscription)),
+  latestPayment = LatestInvoicePayment(Expanded(subscription.latest_invoice)),
 ): Subscription {
   const item = firstItem(subscription);
   const status = STATUS_BY_STRIPE[subscription.status];

@@ -7,6 +7,7 @@ import {
   CancelSubscription,
   CreateSubscription,
   GetSubscription,
+  isSubscriptionPaymentError,
   ListSubscriptions,
   SUBSCRIPTION_METADATA_KEY,
   type Subscription,
@@ -18,7 +19,6 @@ import {
 
 import { TestClient } from "./target";
 import { DeliverWebhook } from "./signed-webhook";
-import { IsSubscriptionPaymentError } from "../error-guards";
 import { IsStripeId } from "../implementations/fields";
 
 const SUITE_TIMEOUT = 600_000;
@@ -217,7 +217,7 @@ describe("[stripe] a declined first period", function () {
     };
 
     const first = await refuse();
-    assert.ok(IsSubscriptionPaymentError(first), String(first));
+    assert.ok(isSubscriptionPaymentError(first), String(first));
     assert.ok(REFUSED_STATUSES.includes(first.payment.status));
     assert.equal(first.providerCode, "generic_decline");
     assert.equal(
@@ -227,7 +227,7 @@ describe("[stripe] a declined first period", function () {
     assert.deepEqual(await ListSubscriptions(payer.customer), []);
 
     const replay = await refuse();
-    assert.ok(IsSubscriptionPaymentError(replay));
+    assert.ok(isSubscriptionPaymentError(replay));
     assert.equal(replay.providerCode, "generic_decline");
     assert.equal(
       replay.payment.id,
