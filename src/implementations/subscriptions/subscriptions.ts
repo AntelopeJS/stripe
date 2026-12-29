@@ -1,5 +1,5 @@
 import Stripe from "stripe";
-import type { Payment } from "@antelopejs/interface-payment";
+import { IsPaymentError, type Payment } from "@antelopejs/interface-payment";
 import {
   type CancellationTiming,
   InvalidSubscriptionRequestError,
@@ -12,7 +12,6 @@ import {
   ValidateSubscriptionRequest,
 } from "@antelopejs/interface-subscriptions";
 
-import { IsPaymentError } from "../../error-guards";
 import { IsStripeId, Lookup } from "../fields";
 import { SubscriptionProduct } from "./product";
 import { GetAccount } from "../payment/accounts";

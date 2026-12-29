@@ -35,10 +35,6 @@ const DISPUTE_EVENTS = {
   "charge.dispute.created": "dispute.opened",
 } satisfies Partial<Record<Stripe.Event.Type, PaymentEventType>>;
 
-/**
- * Whether `table` maps the event's type, read with `in` so that inherited keys
- * count exactly as a truthy `table[event.type]` did.
- */
 function isEventIn<T extends object>(
   table: T,
   event: Stripe.Event,

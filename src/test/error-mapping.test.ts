@@ -7,10 +7,14 @@ import {
   CreatePayment,
   GetPayment,
   InvalidPaymentStateError,
+  IsPaymentError,
   RefundPayment,
 } from "@antelopejs/interface-payment";
+import {
+  GetSubscription,
+  isSubscriptionError,
+} from "@antelopejs/interface-subscriptions";
 
-import { HasErrorName, IsPaymentError } from "../error-guards";
 import { TranslateError } from "../implementations/payment/errors";
 
 const EUR = "EUR";
@@ -49,9 +53,9 @@ describe("[stripe] translating provider errors", () => {
         IsPaymentError(translated),
         `${outage.constructor.name} must stay in the interface vocabulary`,
       );
-      assert.equal(
-        HasErrorName(translated, "InvalidPaymentStateError"),
-        false,
+      assert.notEqual(
+        translated.name,
+        "InvalidPaymentStateError",
         `${outage.constructor.name} is retryable and must not read as a refusal`,
       );
     }
@@ -62,11 +66,9 @@ describe("[stripe] translating provider errors", () => {
       type: "invalid_request_error",
     });
 
-    assert.ok(
-      HasErrorName(
-        TranslateError(rejected, "pi_x", REFUND_CONTEXT),
-        "InvalidPaymentStateError",
-      ),
+    assert.equal(
+      TranslateError(rejected, "pi_x", REFUND_CONTEXT).name,
+      "InvalidPaymentStateError",
     );
   });
 
@@ -76,11 +78,9 @@ describe("[stripe] translating provider errors", () => {
       code: "resource_missing",
     });
 
-    assert.ok(
-      HasErrorName(
-        TranslateError(missing, "pi_x", { entity: "payment" }),
-        "PaymentNotFoundError",
-      ),
+    assert.equal(
+      TranslateError(missing, "pi_x", { entity: "payment" }).name,
+      "PaymentNotFoundError",
     );
   });
 
@@ -98,7 +98,7 @@ describe("[stripe] translating provider errors", () => {
       });
       const translated = TranslateError(refused, "pi_x", { entity: "payment" });
 
-      assert.ok(HasErrorName(translated, "InvalidPaymentStateError"));
+      assert.equal(translated.name, "InvalidPaymentStateError");
     });
   }
 
@@ -190,6 +190,15 @@ describe("[stripe] rejections the contract names", function () {
       () => GetPayment("pi_irrelevant", "no-such-account"),
       (error) => IsPaymentError(error) && /no-such-account/.test(error.message),
       "a misspelled account name must not escape as a bare Error",
+    );
+  });
+
+  it("reports an unconfigured provider selector for subscriptions as a SubscriptionError", async () => {
+    await assert.rejects(
+      () => GetSubscription("sub_irrelevant", "no-such-account"),
+      (error) =>
+        isSubscriptionError(error) && /no-such-account/.test(error.message),
+      "a misspelled account name must translate PaymentError into SubscriptionError",
     );
   });
 

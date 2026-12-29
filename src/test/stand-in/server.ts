@@ -175,15 +175,7 @@ export class StripeStandIn {
 
   private answer(message: IncomingMessage, url: URL, raw: string): Answer {
     if (message.headers.authorization !== `Bearer ${this.apiKey}`) {
-      return {
-        status: 401,
-        body: {
-          error: {
-            type: "invalid_request_error",
-            message: "Invalid API Key provided",
-          },
-        },
-      };
+      return new StandInError(401, { message: "Invalid API Key provided" });
     }
     const run = () => answerOf(() => this.route(message, url, raw));
     const key = message.headers["idempotency-key"];

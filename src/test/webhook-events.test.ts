@@ -21,6 +21,7 @@ function deliver(
   type: string,
   object: Stripe.Event.Data.Object,
   previous?: WireObject,
+  secret = SECRET,
 ): Promise<PaymentEvent | undefined> {
   const payload = JSON.stringify({
     id: `evt_${type.replace(/\W/g, "_")}`,
@@ -31,7 +32,7 @@ function deliver(
   });
   const signature = signer.webhooks.generateTestHeaderString({
     payload,
-    secret: SECRET,
+    secret,
   });
   return VerifyWebhook({
     body: Buffer.from(payload),
@@ -224,24 +225,14 @@ describe("[stripe] webhook refunds, disputes and rejection", () => {
   });
 
   it("refuses a payload signed with the wrong secret", async () => {
-    const payload = JSON.stringify({
-      id: "evt_forged",
-      object: "event",
-      created: CREATED_SECONDS,
-      type: "payment_intent.succeeded",
-      data: { object: intent({ amount_received: AMOUNT }) },
-    });
-    const signature = signer.webhooks.generateTestHeaderString({
-      payload,
-      secret: `${SECRET}_but_wrong`,
-    });
-
     await assert.rejects(
       () =>
-        VerifyWebhook({
-          body: Buffer.from(payload),
-          headers: { "stripe-signature": signature },
-        }),
+        deliver(
+          "payment_intent.succeeded",
+          intent({ amount_received: AMOUNT }),
+          undefined,
+          `${SECRET}_but_wrong`,
+        ),
       WebhookVerificationError,
     );
   });
